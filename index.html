@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#08060f"/>
+<title>星隙塔罗 · 人生运程占卜</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap"/>
+<style>
+:root{
+  --bg:#08060f;
+  --gold:#d9b779;
+  --gold-2:#f4e4c0;
+  --ink:#efe7d8;
+  --dim:#a99fc0;
+  --line:rgba(217,183,121,.26);
+  --line-soft:rgba(217,183,121,.14);
+  --panel:rgba(20,14,34,.66);
+  --serif:'Noto Serif SC','Songti SC',Georgia,'Times New Roman',serif;
+  --sans:'Noto Sans SC',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+  -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(1100px 680px at 50% -12%,rgba(109,75,158,.5),transparent 62%),
+    radial-gradient(900px 620px at 92% 18%,rgba(58,38,108,.42),transparent 62%),
+    radial-gradient(760px 520px at 4% 78%,rgba(126,74,48,.2),transparent 60%),
+    linear-gradient(180deg,#08060f,#0b0716 42%,#07050d);
+}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+
+/* ===== 顶栏 ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:14px min(4vw,32px);backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(8,6,15,.9),rgba(8,6,15,.35) 70%,transparent);
+  border-bottom:1px solid rgba(217,183,121,.08);
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);letter-spacing:.22em;font-size:15px;color:var(--gold-2)}
+.brand svg{width:20px;height:20px;color:var(--gold)}
+.ghost{
+  background:transparent;border:1px solid var(--line);color:var(--gold-2);
+  padding:8px 16px;border-radius:999px;font-size:13px;letter-spacing:.08em;cursor:pointer;
+  font-family:var(--sans);transition:.25s;
+}
+.ghost:hover{background:rgba(217,183,121,.1);border-color:rgba(217,183,121,.5)}
+.ghost:disabled{opacity:.4;cursor:not-allowed}
+
+/* ===== 通用 ===== */
+.view{padding:44px 0 80px;animation:fadeUp .6s ease both}
+.view[hidden]{display:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;margin:0 0 18px;font-weight:400}
+h1{font-family:var(--serif);font-size:clamp(34px,6.4vw,58px);line-height:1.16;margin:0 0 18px;font-weight:600;letter-spacing:.04em;
+  background:linear-gradient(120deg,#fff8ea,#e8cf9c 46%,#b9925a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,30px);line-height:1.4;margin:0 0 10px;font-weight:600;letter-spacing:.02em}
+h3{font-family:var(--serif);font-size:19px;margin:0;font-weight:600;letter-spacing:.03em}
+.lede{color:#c9bfd8;font-size:15px;max-width:56ch;margin:0}
+.hero{text-align:center;margin-bottom:34px}
+.hero .lede{margin:0 auto}
+.hero .eyebrow{text-align:center}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 0;max-width:240px;color:var(--gold);opacity:.7}
+.divider::before,.divider::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.divider svg{width:14px;height:14px}
+
+/* ===== 面板 ===== */
+.panel{
+  border:1px solid var(--line-soft);border-radius:22px;padding:clamp(20px,3.4vw,34px);
+  background:linear-gradient(165deg,rgba(30,21,50,.62),rgba(11,8,20,.72));
+  box-shadow:0 30px 80px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04);
+  backdrop-filter:blur(10px);
+}
+.label{display:block;font-size:12px;letter-spacing:.2em;color:var(--dim);margin:0 0 10px;text-transform:uppercase}
+.label:not(:first-child){margin-top:26px}
+textarea#question{
+  width:100%;resize:vertical;min-height:64px;padding:14px 16px;border-radius:14px;
+  background:rgba(6,4,12,.6);border:1px solid var(--line-soft);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.7;outline:none;transition:.25s;
+}
+textarea#question:focus{border-color:rgba(217,183,121,.5);box-shadow:0 0 0 3px rgba(217,183,121,.08)}
+textarea#question::placeholder{color:#6f6683}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{
+  border:1px solid var(--line-soft);background:rgba(255,255,255,.02);color:#bdb2d0;
+  padding:7px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.22s;font-family:var(--sans);
+}
+.chip:hover{color:var(--gold-2);border-color:rgba(217,183,121,.4);background:rgba(217,183,121,.07)}
+.chip.on{background:linear-gradient(120deg,rgba(217,183,121,.22),rgba(217,183,121,.08));border-color:rgba(217,183,121,.62);color:#fff3da}
+
+.spreads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:720px){.spreads{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.spread{
+  text-align:left;border:1px solid var(--line-soft);border-radius:16px;padding:16px 16px 15px;
+  background:rgba(255,255,255,.018);cursor:pointer;transition:.28s;color:inherit;font-family:var(--sans);position:relative;overflow:hidden
+}
+.spread:hover{border-color:rgba(217,183,121,.4);transform:translateY(-2px)}
+.spread.on{border-color:rgba(217,183,121,.7);background:linear-gradient(160deg,rgba(217,183,121,.15),rgba(217,183,121,.03));
+  box-shadow:0 0 0 1px rgba(217,183,121,.2),0 16px 40px -28px rgba(217,183,121,.6)}
+.spread .sn{font-family:var(--serif);font-size:16px;letter-spacing:.06em;color:#f2e8d6;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.spread .cnt{font-size:11px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.spread .sd{display:block;font-size:12.5px;color:#9c92b0;margin-top:6px;line-height:1.6}
+
+.cta{
+  width:100%;margin-top:28px;padding:16px;border-radius:999px;border:1px solid rgba(217,183,121,.6);
+  background:linear-gradient(120deg,#e3c58c,#b78f55 55%,#dcc094);color:#231608;
+  font-family:var(--serif);font-size:16px;letter-spacing:.24em;font-weight:600;cursor:pointer;transition:.28s;
+  box-shadow:0 18px 44px -22px rgba(217,183,121,.7);
+}
+.cta:hover{transform:translateY(-1px);box-shadow:0 22px 52px -20px rgba(217,183,121,.85)}
+.cta:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.actions .cta{margin-top:0;flex:1;min-width:200px}
+.note{font-size:11.5px;color:#6d6483;margin:18px 0 0;text-align:center;line-height:1.7}
+
+/* ===== 抽牌页 ===== */
+.draw-head{text-align:center;margin-bottom:36px}
+.draw-head .hint{font-size:13px;color:var(--dim);letter-spacing:.1em;margin:10px 0 0}
+#drawQuestion{font-family:var(--serif);font-size:clamp(19px,3vw,26px);color:#f6edda;margin:0;line-height:1.5}
+.deal{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0 auto;max-width:940px}
+.deal .slot{flex:0 1 calc((100% - (var(--pc,3) - 1) * 14px) / var(--pc,3));min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px}
+.deal.single{max-width:200px}
+.deal.single .slot{flex:0 0 100%}
+/* 六芒星：六角 + 中心 */
+.deal.star{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:720px}
+.deal.star .slot{flex:none}
+.deal.star .slot:nth-child(1){grid-area:1/3}
+.deal.star .slot:nth-child(5){grid-area:2/1}
+.deal.star .slot:nth-child(2){grid-area:2/5}
+.deal.star .slot:nth-child(7){grid-area:3/3}
+.deal.star .slot:nth-child(3){grid-area:4/5}
+.deal.star .slot:nth-child(6){grid-area:4/1}
+.deal.star .slot:nth-child(4){grid-area:5/3}
+.pos-label{font-size:11px;letter-spacing:.16em;color:var(--dim);text-align:center;transition:.3s}
+.slot.done .pos-label{color:var(--gold-2)}
+
+.tcard{position:relative;width:100%;aspect-ratio:3/4.6;perspective:1000px;background:none;border:0;padding:0;cursor:pointer;
+  animation:dealIn .55s cubic-bezier(.2,.9,.25,1) both}
+@keyframes dealIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.tcard .inner{position:absolute;inset:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-transition:transform .75s cubic-bezier(.25,.9,.3,1);transition:transform .75s cubic-bezier(.25,.9,.3,1)}
+.tcard.flipped .inner{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:11px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.face.back{
+  border:1px solid rgba(217,183,121,.38);
+  background:
+    radial-gradient(circle at 50% 50%,rgba(217,183,121,.16),transparent 62%),
+    repeating-linear-gradient(45deg,rgba(217,183,121,.09) 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(-45deg,rgba(217,183,121,.09) 0 1px,transparent 1px 9px),
+    linear-gradient(160deg,#241a3d,#100a1e 60%,#1e1533);
+  display:grid;place-items:center;box-shadow:inset 0 0 0 4px rgba(8,6,15,.6),inset 0 0 0 5px rgba(217,183,121,.22);
+  transition:box-shadow .3s;
+}
+.tcard:hover .face.back{box-shadow:inset 0 0 0 4px rgba(8,6,15,.6),inset 0 0 0 5px rgba(217,183,121,.5),0 0 34px -8px rgba(217,183,121,.55)}
+.face.back svg{width:42%;height:42%;color:var(--gold);opacity:.85}
+.face.front{
+  -webkit-transform:rotateY(180deg);transform:rotateY(180deg);border:1px solid rgba(217,183,121,.62);
+  background:linear-gradient(165deg,#241a3b,#120c22 58%,#1b1330);
+  box-shadow:inset 0 0 0 3px rgba(8,6,15,.5),inset 0 0 0 4px rgba(217,183,121,.3);
+}
+.face.front .fv,
+.mini-face .fv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:9% 8%;transition:transform .5s}
+.fv.rev{transform:rotate(180deg)}
+.num{font-family:var(--serif);font-size:clamp(10px,1.15vw,15px);letter-spacing:.2em;color:rgba(240,222,186,.75);line-height:1.2}
+.glyph{width:52%;height:52%;flex:0 0 auto;color:var(--gold-2);filter:drop-shadow(0 0 10px rgba(217,183,121,.35))}
+.cname{font-family:var(--serif);font-size:clamp(10px,1.1vw,14px);letter-spacing:.08em;color:#f0e4cb;text-align:center;line-height:1.3}
+.revtag{font-size:8px;letter-spacing:.18em;color:#d98a8a;margin-top:2px}
+
+/* ===== 解读页 ===== */
+.reading-head{border-bottom:1px solid var(--line-soft);padding-bottom:24px;margin-bottom:26px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:11px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:rgba(217,183,121,.05)}
+.rcard{
+  display:grid;grid-template-columns:112px 1fr;gap:22px;padding:22px;border-radius:18px;
+  border:1px solid var(--line-soft);background:linear-gradient(160deg,rgba(32,23,52,.6),rgba(10,8,18,.66));
+  margin-bottom:14px;animation:fadeUp .5s ease both;
+}
+.mini-face{position:relative;aspect-ratio:3/4.6;border-radius:10px;border:1px solid rgba(217,183,121,.55);
+  background:linear-gradient(165deg,#241a3b,#120c22 58%,#1b1330);overflow:hidden;
+  box-shadow:inset 0 0 0 3px rgba(8,6,15,.5),inset 0 0 0 4px rgba(217,183,121,.26)}
+.rcard:nth-child(2){animation-delay:.05s}
+.rcard:nth-child(3){animation-delay:.1s}
+.rcard:nth-child(4){animation-delay:.15s}
+.rcard:nth-child(5){animation-delay:.2s}
+.rpos{font-size:11px;letter-spacing:.2em;color:var(--gold);margin:0 0 6px}
+.rhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.badge{font-size:10px;letter-spacing:.14em;padding:2px 8px;border-radius:999px;border:1px solid}
+.badge.up{color:#9fd7b4;border-color:rgba(159,215,180,.4);background:rgba(159,215,180,.08)}
+.badge.rev{color:#e3a3a3;border-color:rgba(227,163,163,.4);background:rgba(227,163,163,.08)}
+.kws{font-size:12px;color:#9c92b0;margin:7px 0 10px;letter-spacing:.04em}
+.rv{font-size:14.5px;color:#d9cfe6;margin:0;line-height:1.85}
+.rq{margin:12px 0 0;padding:12px 14px;border-radius:11px;background:rgba(217,183,121,.06);border-left:2px solid rgba(217,183,121,.45);
+  font-size:13.5px;color:#e5d9c4;line-height:1.8}
+.rq b{color:var(--gold);font-weight:500;letter-spacing:.08em;font-size:12px}
+.rq .sub{font-size:12.5px;color:#a99fc0}
+.note-line{font-size:13px;color:#b3a7c6;margin:9px 0 0;line-height:1.85}
+.note-line b{color:var(--gold);font-weight:500;font-size:11.5px;letter-spacing:.12em;margin-right:7px}
+.adv-line{margin:12px 0 0;padding:11px 13px;border-radius:11px;background:rgba(217,183,121,.08);border-left:2px solid rgba(217,183,121,.5);font-size:13.5px;color:#e9ddc7;line-height:1.8}
+.adv-line b{color:var(--gold);font-weight:500;font-size:11.5px;letter-spacing:.12em;margin-right:7px}
+.synth .foot{font-size:11.5px;color:#7e7395;margin-top:16px;line-height:1.85;border-top:1px dashed rgba(217,183,121,.16);padding-top:12px}
+
+.synth{margin-top:34px;padding:clamp(22px,3.2vw,32px);border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(46,31,74,.46),rgba(10,8,18,.72));box-shadow:0 26px 70px -46px #000}
+.synth h3{font-family:var(--serif);font-size:20px;letter-spacing:.14em;color:var(--gold-2);margin-bottom:16px}
+.synth p{font-size:14.5px;color:#d5cbe2;margin:0 0 14px;line-height:1.95}
+.synth p b{color:#f4e6c8;font-weight:500}
+.advice{list-style:none;padding:0;margin:18px 0 0;counter-reset:a}
+.advice li{counter-increment:a;position:relative;padding-left:38px;margin-bottom:12px;font-size:14px;color:#ddd3e9;line-height:1.8}
+.advice li::before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--serif);font-size:13px;
+  color:var(--gold);border:1px solid var(--line);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.synth .closing{margin-top:22px;padding-top:18px;border-top:1px dashed rgba(217,183,121,.2);font-family:var(--serif);font-size:15px;color:#f0e2c6;letter-spacing:.05em}
+
+/* ===== 抽屉 ===== */
+.drawer-mask{position:fixed;inset:0;background:rgba(4,3,8,.7);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.drawer-mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,88vw);z-index:61;background:linear-gradient(180deg,#120c22,#08060f);
+  border-left:1px solid var(--line-soft);transform:translateX(100%);transition:transform .38s cubic-bezier(.3,.9,.3,1);
+  display:flex;flex-direction:column;padding:22px 20px}
+.drawer.on{transform:none}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.drawer-top h3{letter-spacing:.14em;font-size:16px;color:var(--gold-2)}
+.hlist{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.hitem{text-align:left;border:1px solid var(--line-soft);border-radius:13px;padding:13px 14px;background:rgba(255,255,255,.02);
+  cursor:pointer;color:inherit;font-family:var(--sans);transition:.22s}
+.hitem:hover{border-color:rgba(217,183,121,.42);background:rgba(217,183,121,.06)}
+.hitem .hq{font-size:13.5px;color:#e6dcf0;margin:0 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hitem .hm{font-size:11px;color:#7f7595;letter-spacing:.06em}
+.empty{color:#6d6483;font-size:13px;text-align:center;padding:40px 10px;line-height:1.9}
+.icon-btn{background:none;border:1px solid var(--line-soft);color:var(--dim);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+.icon-btn:hover{color:var(--gold-2);border-color:var(--line)}
+
+footer{text-align:center;padding:10px 0 42px;font-size:11px;color:#5d5473;letter-spacing:.08em;line-height:1.9}
+
+@media(max-width:720px){
+  .deal{gap:10px;max-width:100%}
+  .deal .slot{flex-basis:calc((100% - (var(--pcm,2) - 1) * 10px) / var(--pcm,2))}
+  .deal.star{display:flex;gap:10px;max-width:100%}
+  .deal.star .slot{flex:0 1 calc((100% - 10px) / 2)}
+  .rcard{grid-template-columns:82px 1fr;gap:14px;padding:16px}
+  .rcard .mini-face{border-radius:8px}
+  h1{letter-spacing:.02em}
+  .view{padding:30px 0 64px}
+  .brand{letter-spacing:.14em;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <symbol id="ico-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.9 6.2 20.4 7.7 13.9l-5-4.4 6.6-.6z"/></symbol>
+  <symbol id="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></symbol>
+  <symbol id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M17.6 3.4a8.8 8.8 0 1 0 0 17.2 9.8 9.8 0 0 1 0-17.2z"/></symbol>
+  <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1.8 12S5.7 5.6 12 5.6 22.2 12 22.2 12 18.3 18.4 12 18.4 1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ico-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 18.6h18M4.2 18.6 3 8l5.1 3.6L12 4.8l3.9 6.8L21 8l-1.2 10.6"/></symbol>
+  <symbol id="ico-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="8.2" cy="8.2" r="3.6"/><path d="M10.8 10.8 19.4 19.4M16.2 16.2l2.2-2.2M18.4 18.4l2.2-2.2"/></symbol>
+  <symbol id="ico-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="12" r="4.2"/><circle cx="15" cy="12" r="4.2"/></symbol>
+  <symbol id="ico-wheel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.6v4M12 16.4v4M3.6 12h4M16.4 12h4M6.2 6.2l2.7 2.7M15.1 15.1l2.7 2.7M17.8 6.2l-2.7 2.7M8.9 15.1l-2.7 2.7"/></symbol>
+  <symbol id="ico-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M12 2.6c3.2 3.8 5.4 6.2 5.4 9.3a5.4 5.4 0 0 1-10.8 0c0-1.8.9-3 2-4 0 1.9.8 3.1 1.9 3.6-.2-3 .6-5.7 1.5-8.9z"/></symbol>
+  <symbol id="ico-lantern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M9.2 2.4h5.6M12 2.4v2.2M6.4 5.6h11.2l1.2 12.8H5.2zM9.4 9h5.2v5.6H9.4z"/></symbol>
+  <symbol id="ico-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="7.8"/><ellipse cx="12" cy="12" rx="7.8" ry="3"/><circle cx="12" cy="4.2" r="1.3"/></symbol>
+  <symbol id="ico-scales" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 2.8v18.4M6.4 21.2h11.2M4.2 6.8h15.6M4.2 6.8 2 13.2a2.6 2.6 0 0 0 4.6 0L4.2 6.8M19.8 6.8 17.6 13.2a2.6 2.6 0 0 0 4.6 0l-2.4-6.4"/></symbol>
+  <symbol id="ico-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M6 2.6h12M6 21.4h12M7 2.6l10 18.8M17 2.6 7 21.4"/></symbol>
+  <symbol id="ico-gate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M6 21.2V11a6 6 0 0 1 12 0v10.2M4 21.2h16M12 6.6v4.2"/></symbol>
+  <symbol id="ico-chalice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M5.4 3h13.2v2.6A6.6 6.6 0 0 1 12 12.2 6.6 6.6 0 0 1 5.4 5.6zM12 12.2v7.4M8.2 21.2h7.6"/></symbol>
+  <symbol id="ico-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7.4" cy="7.4" r="3.2"/><circle cx="16.6" cy="16.6" r="3.2"/><path d="M9.8 9.8l4.4 4.4"/></symbol>
+  <symbol id="ico-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8.4 21.2V7.4h7.2v13.8M5.4 7.4 7.6 2.8h8.8l2.2 4.6M4 21.2h16M10.8 7.4v3.4h2.4V7.4"/></symbol>
+  <symbol id="ico-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M12 2.8a5.6 5.6 0 0 1 5.6 5.6c0 4 1.4 5.6 1.4 5.6H5s1.4-1.6 1.4-5.6A5.6 5.6 0 0 1 12 2.8zM10 17.2a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="ico-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.6" ry="8.6"/><path d="M3.4 12h17.2"/></symbol>
+  <symbol id="ico-sword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.2 14.3 6v8H9.7V6z"/><path d="M6.2 14h11.6M12 14v5.4M9.6 19.4h4.8"/></symbol>
+  <symbol id="ico-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 21 18 3.2M9.2 15.8l-2.6-1M12.8 10.8l-2.6-1M16.4 5.8l-2.6-1"/><circle cx="18.6" cy="2.6" r="1.1"/></symbol>
+  <symbol id="ico-pentacle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 5.2l1.9 5.9h6.1l-4.9 3.6 1.9 6-5-3.7-5 3.7 1.9-6L4 11.1h6.1z"/></symbol>
+  <symbol id="ico-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M19 4.2c-6.2.4-10.4 3.4-12 8.6-1 3.2-.4 5.8-.4 5.8s2.6.6 5.8-.4c5.2-1.6 8.2-5.8 8.6-12z"/><path d="M6 20 15.4 10.6"/></symbol>
+  <symbol id="ico-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M12 20.4S3.4 15 3.4 9.4a4.6 4.6 0 0 1 8.6-2.2 4.6 4.6 0 0 1 8.6 2.2c0 5.6-8.6 11-8.6 11z"/></symbol>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand"><svg><use href="#ico-star"/></svg><span>星隙塔罗</span></div>
+  <button class="ghost" id="btnHistory">占卜记录</button>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 视图：首页 ===== -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <p class="eyebrow">Tarot · 78 Cards · 9 Spreads</p>
+      <h1>把问题交给牌面</h1>
+      <p class="lede">先在心里想清楚此刻最想问的那件事。牌不会替你做决定，它只是把你已经知道、却还没说出口的部分照亮一点。</p>
+      <div class="divider"><svg><use href="#ico-star"/></svg></div>
+    </div>
+
+    <div class="panel">
+      <label class="label" for="question">你的问题</label>
+      <textarea id="question" maxlength="120" rows="2" placeholder="例如：这段关系还值得我继续投入吗？"></textarea>
+      <div class="chips" id="sampleChips"></div>
+
+      <p class="label">占卜主题</p>
+      <div class="chips" id="topicChips"></div>
+
+      <p class="label">选择牌阵</p>
+      <div class="spreads" id="spreadList"></div>
+
+      <button class="cta" id="btnStart">洗牌 · 抽取牌面</button>
+      <p class="note">78 张韦特塔罗 · 9 种牌阵 · 正逆位随机 · 逐张深度解读，仅供自我觉察，不替代医疗、法律与投资等专业意见</p>
+    </div>
+  </section>
+
+  <!-- ===== 视图：抽牌 ===== -->
+  <section id="view-draw" class="view" hidden>
+    <div class="draw-head">
+      <p class="eyebrow" id="drawMeta"></p>
+      <h2 id="drawQuestion"></h2>
+      <p class="hint" id="drawHint">深呼吸，按顺序点开每一张牌</p>
+    </div>
+    <div class="deal" id="dealGrid"></div>
+    <div class="actions">
+      <button class="cta" id="btnRead" disabled>查看解读</button>
+      <button class="ghost" id="btnRedraw">重新洗牌</button>
+    </div>
+  </section>
+
+  <!-- ===== 视图：解读 ===== -->
+  <section id="view-reading" class="view" hidden>
+    <div class="reading-head">
+      <p class="eyebrow" id="readMeta"></p>
+      <h2 id="readQuestion"></h2>
+      <p class="hint" id="readSub" style="font-size:13px;color:var(--dim);margin:6px 0 0"></p>
+      <div class="meta-row" id="readTags"></div>
+    </div>
+    <div id="readingCards"></div>
+    <div class="synth" id="synthesis"></div>
+    <div class="actions">
+      <button class="cta" id="btnAgain">再占一次</button>
+      <button class="ghost" id="btnCopy">复制解读</button>
+      <button class="ghost" id="btnHome">回到首页</button>
+    </div>
+    <p class="note">牌面是一种提问方式。真正的答案，仍然由你在生活里写。</p>
+  </section>
+</main>
+
+<footer>星隙塔罗 · Stellar Tarot　|　仅供娱乐与自我觉察</footer>
+
+<div class="drawer-mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-label="占卜记录">
+  <div class="drawer-top">
+    <h3>占卜记录</h3>
+    <button class="icon-btn" id="btnCloseDrawer" aria-label="关闭">✕</button>
+  </div>
+  <div class="hlist" id="hlist"></div>
+</aside>
+
+<script>
+/* ===================== 牌库：78 张韦特塔罗 ===================== */
+const CARDS = [
+  /* ---- 大阿卡纳 0–XXI ---- */
+  { n:'愚人', e:'The Fool', arc:0, num:'0', ico:'feather', kw:['开始','冒险','纯真'],
+    up:'站在崖边却毫无惧意，一张白纸式的开端正等着你。冒险会带来生机，但也要看一眼脚下的路。',
+    rev:'不是不能出发，而是还没想清要去哪。冲动、逃避承诺或准备不足，都会让这一步走得不稳。' },
+  { n:'魔术师', e:'The Magician', arc:1, num:'I', ico:'wand', kw:['行动','资源','显化'],
+    up:'牌面四元素齐备，资源、口才、时机都在你手上，缺的只是动手。想做的事，现在就可以起头。',
+    rev:'能力不缺，缺的是专注与诚意。也可能有人用漂亮话掩盖真实意图，需要分辨。' },
+  { n:'女祭司', e:'The High Priestess', arc:2, num:'II', ico:'eye', kw:['直觉','静观','秘密'],
+    up:'答案不在外面，在你尚未说出口的直觉里。适合观察、等待、少说多做。',
+    rev:'你在忽略内心的声音，或被表象牵着走。秘密与误解正在滋长，需要一次诚实的自省。' },
+  { n:'皇后', e:'The Empress', arc:3, num:'III', ico:'heart', kw:['丰盛','滋养','创造'],
+    up:'丰盛、滋养、被善待的能量。适合培育关系、身体与作品，慢下来反而长得更好。',
+    rev:'过度付出或过度依赖，都会让丰盛变成消耗。先把自己照顾好，再谈给予。' },
+  { n:'皇帝', e:'The Emperor', arc:4, num:'IV', ico:'crown', kw:['秩序','边界','掌控'],
+    up:'秩序、边界与掌控力。用规则和计划把混乱收拢，你会重新拿回主动权。',
+    rev:'控制欲过强，或该负责时退缩。僵化的结构与不肯变通，是当下的主要阻力。' },
+  { n:'教皇', e:'The Hierophant', arc:5, num:'V', ico:'key', kw:['传统','师承','共识'],
+    up:'传统、师承与共同的价值观在起作用。向有经验的人请教，或回到被验证过的做法上。',
+    rev:'旧规则不再适用于你，需要自己判断。也可能在形式上过度依赖权威。' },
+  { n:'恋人', e:'The Lovers', arc:6, num:'VI', ico:'link', kw:['选择','吸引','认同'],
+    up:'一次重要的选择，以及彼此之间的吸引与认同。诚实地选，别想着两边都占。',
+    rev:'价值观不合、选择摇摆，或关系里的失衡。逃避决定，只会让代价变大。' },
+  { n:'战车', e:'The Chariot', arc:7, num:'VII', ico:'wheel', kw:['意志','推进','驾驭'],
+    up:'意志驱动前进，目标清晰时你能突破阻力。关键在于驾驭方向，而不是一路硬冲。',
+    rev:'方向不明却猛踩油门，容易失控。也可能被外务拉扯，注意力散成几块。' },
+  { n:'力量', e:'Strength', arc:8, num:'VIII', ico:'flame', kw:['温柔','耐力','驯服'],
+    up:'温柔而坚定的力量。以耐心驯服冲动，比用蛮力更能成事。',
+    rev:'自我怀疑、情绪失控，或把软弱藏得太深。先承认害怕，力量才回来。' },
+  { n:'隐者', e:'The Hermit', arc:9, num:'IX', ico:'lantern', kw:['独处','内省','指引'],
+    up:'撤退一步，独处与思考。答案需要安静才听得见，不必急着回应外界。',
+    rev:'孤独变成了隔绝，或你在该行动时躲进思考里。适度回到人群中去。' },
+  { n:'命运之轮', e:'Wheel of Fortune', arc:10, num:'X', ico:'orbit', kw:['周期','转机','顺势'],
+    up:'周期正在转动，机会自己找上门。顺势而为，别和时运硬碰。',
+    rev:'节奏被打乱，事情反复。与其焦虑，不如检查自己是否站在了错的位置。' },
+  { n:'正义', e:'Justice', arc:11, num:'XI', ico:'scales', kw:['公平','因果','裁决'],
+    up:'因果清楚，需要公平与坦诚。该谈的条款、该认的责任，都摆到桌面上来。',
+    rev:'失衡、偏颇或逃避责任。也可能有一件事，正等着一个明确的裁决。' },
+  { n:'倒吊人', e:'The Hanged Man', arc:12, num:'XII', ico:'hourglass', kw:['暂停','换位','等待'],
+    up:'暂停不是失败。换个角度看，你会发现之前执着的东西没那么重要。',
+    rev:'无意义的拖延与自我牺牲。如果等了很久毫无变化，就该换一种方式了。' },
+  { n:'死神', e:'Death', arc:13, num:'XIII', ico:'gate', kw:['结束','清理','重生'],
+    up:'结束与重生。旧的必须离场，新的才进得来，这是清理，不是惩罚。',
+    rev:'抗拒结束，抓着已经死去的东西不放。变化被拖长了，但它不会消失。' },
+  { n:'节制', e:'Temperance', arc:14, num:'XIV', ico:'chalice', kw:['调和','节奏','耐心'],
+    up:'调和、配比与耐心。把对立的两种需求调到合适的比例，事情就顺了。',
+    rev:'失衡与过量——用力过猛或者彻底放任。回到中间那条线上来。' },
+  { n:'恶魔', e:'The Devil', arc:15, num:'XV', ico:'chain', kw:['欲望','依赖','束缚'],
+    up:'欲望、依赖与看不见的束缚。让你上瘾或不敢离开的东西，值得被看清。',
+    rev:'束缚正在松开，你开始拿回选择权。也可能只是暂时麻痹自己而已。' },
+  { n:'高塔', e:'The Tower', arc:16, num:'XVI', ico:'tower', kw:['崩塌','真相','重建'],
+    up:'突如其来的崩塌，把不牢靠的部分震掉。痛，但之后你会站得更稳。',
+    rev:'危机延迟或向内爆，也可能是小范围的惊醒。别等到无法收拾才处理。' },
+  { n:'星星', e:'The Star', arc:17, num:'XVII', ico:'star', kw:['希望','疗愈','愿景'],
+    up:'希望、疗愈与长期愿景。伤口在愈合，方向是亮的，慢慢来就好。',
+    rev:'信心动摇，暂时看不到光。允许自己低落，但别把暂时的黑当成永久。' },
+  { n:'月亮', e:'The Moon', arc:18, num:'XVIII', ico:'moon', kw:['模糊','幻象','潜意识'],
+    up:'模糊、幻象与潜意识。现在看到的不全是真的，别在雾里做重大决定。',
+    rev:'迷雾散去，误会解开。也可能你终于愿意面对那个一直回避的恐惧。' },
+  { n:'太阳', e:'The Sun', arc:19, num:'XIX', ico:'sun', kw:['清晰','喜悦','成功'],
+    up:'清晰、喜悦与成功。事情会摊在阳光下，坦率就是此刻最好的策略。',
+    rev:'光被遮住了一些：延迟、过度乐观或虚荣。好消息还在路上，别急着定论。' },
+  { n:'审判', e:'Judgement', arc:20, num:'XX', ico:'bell', kw:['觉醒','复盘','召唤'],
+    up:'觉醒与召唤，一次彻底的复盘让旧账结清。该回应的邀请，值得回应。',
+    rev:'自我批判过重，或迟迟不肯做决定。别让过去的判决绑住现在的手脚。' },
+  { n:'世界', e:'The World', arc:21, num:'XXI', ico:'globe', kw:['完成','整合','圆环'],
+    up:'完成、整合与一个新的循环。这件事可以收尾了，你有资格庆祝。',
+    rev:'只差最后一步，或结束得不干净。补上那个缺口，才算真正完成。' },
+
+  /* ---- 权杖 · 火 · 行动与热情 ---- */
+  { n:'权杖首牌', e:'Ace of Wands', suit:'wands', num:'A', ico:'wand', kw:['冲劲','灵感','开启'],
+    up:'一股新的冲劲与灵感正在升起。适合开启、提案、表白——先动起来。', rev:'热情点着了却没柴可烧：方向散、后继无力，先给这股劲找个具体的出口。' },
+  { n:'权杖二', e:'Two of Wands', suit:'wands', num:'2', ico:'wand', kw:['远望','规划','抉择'],
+    up:'站在已有的基础上望远，规划下一步。选择方向比急着出发更重要。', rev:'计划停在纸上，或对未知的畏惧让你不敢迈出去。' },
+  { n:'权杖三', e:'Three of Wands', suit:'wands', num:'3', ico:'wand', kw:['拓展','等待回音','视野'],
+    up:'视野打开，前期投入开始有回音。等待消息的同时，继续铺路。', rev:'进展比预期慢，或眼光放得太远、脚下没跟上。' },
+  { n:'权杖四', e:'Four of Wands', suit:'wands', num:'4', ico:'wand', kw:['安稳','庆祝','扎根'],
+    up:'阶段性的安稳与庆祝。家、团队或一处可以扎根的地方，给了你支撑。', rev:'归属感不稳，庆祝被推迟。也可能是你把安稳过成了停滞。' },
+  { n:'权杖五', e:'Five of Wands', suit:'wands', num:'5', ico:'wand', kw:['竞争','摩擦','磨合'],
+    up:'竞争与摩擦，人多嘴杂。磨合是必经的，但别把每场争论都当决斗。', rev:'内耗结束或转为暗中较劲。学会选择值得打的仗。' },
+  { n:'权杖六', e:'Six of Wands', suit:'wands', num:'6', ico:'wand', kw:['认可','成果','声望'],
+    up:'被看见、被认可。适合展示成果，这份荣誉来得正当。', rev:'掌声迟迟不来，或你开始依赖外部评价来确定自己的价值。' },
+  { n:'权杖七', e:'Seven of Wands', suit:'wands', num:'7', ico:'wand', kw:['守位','应对','优势'],
+    up:'守住阵地的时刻。你处在优势位置，但需要持续应对挑战。', rev:'长期防御让你疲惫，分不清哪些阵地值得守、哪些该放。' },
+  { n:'权杖八', e:'Eight of Wands', suit:'wands', num:'8', ico:'wand', kw:['加速','消息','直进'],
+    up:'事情加速，消息与行动接连而来。别拖延，跟上这个节奏。', rev:'节奏被打断，消息延迟，或用力过猛导致事情反而卡住。' },
+  { n:'权杖九', e:'Nine of Wands', suit:'wands', num:'9', ico:'wand', kw:['坚持','戒备','尾声'],
+    up:'疲惫但还没到极限。留一分力气给最后一程，别硬撑到受伤。', rev:'警惕变成了多疑，或你已经透支，却不肯承认需要休息。' },
+  { n:'权杖十', e:'Ten of Wands', suit:'wands', num:'10', ico:'wand', kw:['重担','承担','收尾'],
+    up:'担子过重，一个人扛了太多。该分的分，该放的放。', rev:'终于愿意卸下一些担子，或压到最后不得不松手。' },
+  { n:'权杖侍从', e:'Page of Wands', suit:'wands', num:'侍从', ico:'wand', kw:['好奇','尝试','热忱'],
+    up:'跃跃欲试的新手心态，热情大于经验。可以试，但先小步验证。', rev:'三分钟热度，或怕出丑而不敢开始。' },
+  { n:'权杖骑士', e:'Knight of Wands', suit:'wands', num:'骑士', ico:'wand', kw:['冲劲','速度','魄力'],
+    up:'行动派，冲劲足、速度快。注意别把速度当成方向。', rev:'莽撞、急躁、容易半途换道。慢半拍反而更快。' },
+  { n:'权杖王后', e:'Queen of Wands', suit:'wands', num:'王后', ico:'wand', kw:['自信','魅力','带动'],
+    up:'自信、有魅力、能带动他人。相信自己的判断，也别怕占住位置。', rev:'自我怀疑，或把能量耗在取悦别人上。' },
+  { n:'权杖国王', e:'King of Wands', suit:'wands', num:'国王', ico:'wand', kw:['领导','愿景','决断'],
+    up:'成熟的掌控力与领导力。以愿景带人，而不是以情绪带人。', rev:'强势变成了独断，或承诺大过能力。' },
+
+  /* ---- 圣杯 · 水 · 情感与关系 ---- */
+  { n:'圣杯首牌', e:'Ace of Cups', suit:'cups', num:'A', ico:'chalice', kw:['心动','流动','和解'],
+    up:'新的情感流动——心动、和解、灵感。把心打开，让好的东西进来。', rev:'情绪被堵住了：想说的没说，想要的不敢要，先允许自己有感受。' },
+  { n:'圣杯二', e:'Two of Cups', suit:'cups', num:'2', ico:'chalice', kw:['对等','连接','承诺'],
+    up:'对等的关系与真诚的连接。适合确认关系、合作、和解。', rev:'付出与回报不对等，或彼此的理解出现了偏差。' },
+  { n:'圣杯三', e:'Three of Cups', suit:'cups', num:'3', ico:'chalice', kw:['欢聚','友谊','共享'],
+    up:'欢聚、友谊与共享。被人群支持着，也别忘了照顾自己的份额。', rev:'社交消耗大于滋养，或三人以上的关系里出现了微妙张力。' },
+  { n:'圣杯四', e:'Four of Cups', suit:'cups', num:'4', ico:'chalice', kw:['厌倦','停滞','错过'],
+    up:'对眼前的一切提不起劲。厌倦感在提醒你：需要新的意义，不是新的刺激。', rev:'你开始重新看见身边的机会，倦意正在退去。' },
+  { n:'圣杯五', e:'Five of Cups', suit:'cups', num:'5', ico:'chalice', kw:['失落','遗憾','回望'],
+    up:'失落与遗憾，眼睛只盯着打翻的那杯。回头看看，还有两杯是满的。', rev:'你终于愿意转身，从遗憾里走出来，开始收拾残局。' },
+  { n:'圣杯六', e:'Six of Cups', suit:'cups', num:'6', ico:'chalice', kw:['怀旧','旧人','善意'],
+    up:'怀旧、旧人旧事与单纯的善意。回忆能安慰你，但别住在里面。', rev:'困在过去，或用过去的标准衡量现在的人。' },
+  { n:'圣杯七', e:'Seven of Cups', suit:'cups', num:'7', ico:'chalice', kw:['选择过多','幻象','欲望'],
+    up:'选择太多、真假难辨。先分清欲望与需要，雾就散了一半。', rev:'终于看清了什么值得要，虚浮的选项开始褪色。' },
+  { n:'圣杯八', e:'Eight of Cups', suit:'cups', num:'8', ico:'chalice', kw:['离开','取舍','寻找'],
+    up:'主动离开已经不再滋养你的东西。这一步孤独，但方向是对的。', rev:'舍不得走，或走了又频频回头。' },
+  { n:'圣杯九', e:'Nine of Cups', suit:'cups', num:'9', ico:'chalice', kw:['满足','心愿','享受'],
+    up:'心愿达成、满足与享受。你有资格为自己感到满意。', rev:'满足感打了折，或把愿望实现误当成幸福本身。' },
+  { n:'圣杯十', e:'Ten of Cups', suit:'cups', num:'10', ico:'chalice', kw:['圆满','归属','家庭'],
+    up:'情感的圆满与归属。家庭、长期关系里的安稳正在成形。', rev:'家庭或亲密关系里有未说开的裂缝，表面的和睦需要真的修补。' },
+  { n:'圣杯侍从', e:'Page of Cups', suit:'cups', num:'侍从', ico:'chalice', kw:['柔软','好奇','表达'],
+    up:'柔软、敏感、带着好奇去感受。适合表达心意，也适合创作。', rev:'情绪化、想太多，或把心意藏在玩笑里不敢说明。' },
+  { n:'圣杯骑士', e:'Knight of Cups', suit:'cups', num:'骑士', ico:'chalice', kw:['浪漫','诚意','靠近'],
+    up:'带着浪漫与诚意靠近。别只听承诺，看行动能否跟上。', rev:'承诺很美但落不了地，或沉溺在想象的关系里。' },
+  { n:'圣杯王后', e:'Queen of Cups', suit:'cups', num:'王后', ico:'chalice', kw:['共情','包容','直觉'],
+    up:'共情力强，能承接情绪。记得边界——你不需要接住所有的水。', rev:'过度共情到失去自己，或被情绪淹没。' },
+  { n:'圣杯国王', e:'King of Cups', suit:'cups', num:'国王', ico:'chalice', kw:['稳定','包容','成熟'],
+    up:'情绪稳、能包容。以理解代替控制，关系会更稳。', rev:'情绪被压得太深，或表面温和、内里疏离。' },
+
+  /* ---- 宝剑 · 风 · 思维与沟通 ---- */
+  { n:'宝剑首牌', e:'Ace of Swords', suit:'swords', num:'A', ico:'sword', kw:['真相','决断','直言'],
+    up:'一个清晰的判断，或一句必须说的话。真相切开了混沌。', rev:'话说错了，或真相被情绪搅浑。先厘清，再开口。' },
+  { n:'宝剑二', e:'Two of Swords', suit:'swords', num:'2', ico:'sword', kw:['僵持','回避','权衡'],
+    up:'僵持与回避，闭着眼睛不做选择。中立太久，本身也是一种选择。', rev:'僵局松动，你终于愿意看见被回避的那一半。' },
+  { n:'宝剑三', e:'Three of Swords', suit:'swords', num:'3', ico:'sword', kw:['刺痛','分离','误会'],
+    up:'直接的刺痛——分离、误会或一句伤人的话。允许自己痛，但别反复扎自己。', rev:'伤口在愈合，或你还在反复回放那句伤人的话。' },
+  { n:'宝剑四', e:'Four of Swords', suit:'swords', num:'4', ico:'sword', kw:['休息','修复','暂停'],
+    up:'需要停下来休息与修复。暂停不是退步，是必要的维护。', rev:'休息不足，或已经休够了却还赖在停滞里。' },
+  { n:'宝剑五', e:'Five of Swords', suit:'swords', num:'5', ico:'sword', kw:['争执','胜负','代价'],
+    up:'赢了争论输了关系。有些胜利不值得，学会及时收手。', rev:'冲突收场，但余怨还在。要么真正和解，要么干净分开。' },
+  { n:'宝剑六', e:'Six of Swords', suit:'swords', num:'6', ico:'sword', kw:['过渡','离开','平复'],
+    up:'离开混乱，向更平静的水域过渡。方向是对的，过程会有点慢。', rev:'想走却走不掉，或把同样的问题带到了新的地方。' },
+  { n:'宝剑七', e:'Seven of Swords', suit:'swords', num:'7', ico:'sword', kw:['策略','隐瞒','绕路'],
+    up:'策略、隐瞒或绕路。小心有人不说实话，也看看自己是否在自我欺骗。', rev:'隐瞒被揭穿，或你决定不再用绕路的方式解决问题。' },
+  { n:'宝剑八', e:'Eight of Swords', suit:'swords', num:'8', ico:'sword', kw:['受限','自我设限','困局'],
+    up:'被困感很强，其实绳索没那么紧。多数限制来自你想当然的假设。', rev:'开始看见出口，束缚正在一点点松开。' },
+  { n:'宝剑九', e:'Nine of Swords', suit:'swords', num:'9', ico:'sword', kw:['焦虑','失眠','内耗'],
+    up:'焦虑、失眠、反复演练最坏的情况。夜里想的事，天亮后往往没那么大。', rev:'焦虑开始缓解，或你终于愿意把担心说给人听。' },
+  { n:'宝剑十', e:'Ten of Swords', suit:'swords', num:'10', ico:'sword', kw:['终局','触底','解脱'],
+    up:'一个彻底的低谷，也是一次结束。触底之后，只剩向上。', rev:'最坏的部分已经过去，你在慢慢起身。' },
+  { n:'宝剑侍从', e:'Page of Swords', suit:'swords', num:'侍从', ico:'sword', kw:['警觉','求知','提问'],
+    up:'好奇、警觉、想弄清楚。适合学习与提问，但别把怀疑变成刺。', rev:'话说得太快太利，或只收集信息不下判断。' },
+  { n:'宝剑骑士', e:'Knight of Swords', suit:'swords', num:'骑士', ico:'sword', kw:['锋利','迅速','直冲'],
+    up:'说得快、动得快，冲劲凌厉。慢一点，话别说得太绝。', rev:'鲁莽、口不择言，或为了赢而忽略后果。' },
+  { n:'宝剑王后', e:'Queen of Swords', suit:'swords', num:'王后', ico:'sword', kw:['清醒','界限','独立'],
+    up:'清醒、独立、能划清界限。实话可以说得温柔，但不必收回。', rev:'冷硬成了保护壳，或界限划得让人无法靠近。' },
+  { n:'宝剑国王', e:'King of Swords', suit:'swords', num:'国王', ico:'sword', kw:['理性','公正','权威'],
+    up:'理性、公正、有判断力。以规则和逻辑主持局面，别让冷漠替代理性。', rev:'严苛、操控话语权，或用道理压过感受。' },
+
+  /* ---- 星币 · 土 · 现实与金钱 ---- */
+  { n:'星币首牌', e:'Ace of Pentacles', suit:'pentacles', num:'A', ico:'pentacle', kw:['机会','落地','起点'],
+    up:'一个实在的机会——收入、项目、健康的新起点。落地了才算数。', rev:'机会在眼前却抓不实：条件不足，或你还在观望。' },
+  { n:'星币二', e:'Two of Pentacles', suit:'pentacles', num:'2', ico:'pentacle', kw:['兼顾','弹性','周转'],
+    up:'多头兼顾，节奏在切换。接受暂时的失衡，但别长期硬撑。', rev:'顾不过来了：时间、金钱或精力已经超支。' },
+  { n:'星币三', e:'Three of Pentacles', suit:'pentacles', num:'3', ico:'pentacle', kw:['协作','专业','打磨'],
+    up:'协作与专业被认可。把活干细，会有人看见。', rev:'配合不顺、标准不一，或努力没有被正确评估。' },
+  { n:'星币四', e:'Four of Pentacles', suit:'pentacles', num:'4', ico:'pentacle', kw:['固守','节制','安全感'],
+    up:'抓得太紧——钱、人、安全感。适度松手，流动才有增值。', rev:'开始愿意松手，或因为害怕失去而更加紧缩。' },
+  { n:'星币五', e:'Five of Pentacles', suit:'pentacles', num:'5', ico:'pentacle', kw:['匮乏','受困','求助'],
+    up:'匮乏感与被排除在外。寻求帮助不是丢脸，是务实。', rev:'困境开始缓解，你找到了可以依靠的资源。' },
+  { n:'星币六', e:'Six of Pentacles', suit:'pentacles', num:'6', ico:'pentacle', kw:['给予','接受','平衡'],
+    up:'给予与接受的平衡。该给的给，该收的收，别让付出变成控制。', rev:'付出与回报失衡，或接受帮助时带着亏欠感。' },
+  { n:'星币七', e:'Seven of Pentacles', suit:'pentacles', num:'7', ico:'pentacle', kw:['等待','评估','耐心'],
+    up:'投入之后的等待与评估。收成还需要时间，但也该检视方法。', rev:'等得太久没有回报，是时候换一种种法。' },
+  { n:'星币八', e:'Eight of Pentacles', suit:'pentacles', num:'8', ico:'pentacle', kw:['专注','手艺','积累'],
+    up:'专注打磨手艺与细节。重复的功夫，会在之后变成底气。', rev:'重复到麻木，或只求交差不再求精。' },
+  { n:'星币九', e:'Nine of Pentacles', suit:'pentacles', num:'9', ico:'pentacle', kw:['自足','成果','从容'],
+    up:'自给自足与享受成果。你有资格过得好，也有资格一个人过得好。', rev:'表面丰足内里空，或过度依赖他人的供给。' },
+  { n:'星币十', e:'Ten of Pentacles', suit:'pentacles', num:'10', ico:'pentacle', kw:['根基','长期','传承'],
+    up:'长期的稳定与家族式的积累。根基已成，接下来是经营与传承。', rev:'根基有裂缝：家庭、财务结构或长期计划需要检修。' },
+  { n:'星币侍从', e:'Page of Pentacles', suit:'pentacles', num:'侍从', ico:'pentacle', kw:['学习','务实','起步'],
+    up:'脚踏实地地学、慢慢地来。小步积累比空想有用。', rev:'计划多、行动少，或急于求成不肯打基础。' },
+  { n:'星币骑士', e:'Knight of Pentacles', suit:'pentacles', num:'骑士', ico:'pentacle', kw:['稳健','守诺','长跑'],
+    up:'稳、慢、守承诺。适合长期投入，别指望立刻见效。', rev:'过于保守以致错过时机，或节奏拖到失去动力。' },
+  { n:'星币王后', e:'Queen of Pentacles', suit:'pentacles', num:'王后', ico:'pentacle', kw:['照料','务实','丰足'],
+    up:'务实、滋养、把生活打理得好。照顾身体与账目，是你的力量来源。', rev:'照顾了所有人，唯独漏了自己。' },
+  { n:'星币国王', e:'King of Pentacles', suit:'pentacles', num:'国王', ico:'pentacle', kw:['掌控','长期主义','资源'],
+    up:'稳健的资源掌控者。以长期主义经营，不追短期风口。', rev:'过度看重物质与掌控，或守成有余、进取不足。' }
+];
+
+const SUITS = {
+  wands:     { name:'权杖', el:'火', domain:'行动、热情与推进力', glyph:'ico-wand' },
+  cups:      { name:'圣杯', el:'水', domain:'情感、关系与内心需求', glyph:'ico-chalice' },
+  swords:    { name:'宝剑', el:'风', domain:'沟通、判断与冲突', glyph:'ico-sword' },
+  pentacles: { name:'星币', el:'土', domain:'金钱、身体与现实基础', glyph:'ico-pentacle' }
+};
+
+/* ===================== 主题与牌阵 ===================== */
+const TOPICS = [
+  { k:'general', t:'综合运程' },
+  { k:'love',    t:'感情关系' },
+  { k:'career',  t:'事业工作' },
+  { k:'money',   t:'财富金钱' },
+  { k:'health',  t:'身心健康' }
+];
+
+const SPREADS = {
+  daily: { name:'每日一牌', n:1, desc:'一天一张，看今天的能量与提醒',
+    pos:[ { t:'今日能量', about:'今天最值得留意的那股力量',
+      ask:'今天试着带着这个提醒过一天，晚上再回来看，会有新的体会。' } ] },
+
+  time3: { name:'时间之流', n:3, desc:'过去 / 现在 / 未来，看清事情的走向',
+    pos:[
+      { t:'过去', about:'促成今天这个局面的旧因', ask:'可以问问自己：这件事里，你还没放下的是什么？' },
+      { t:'现在', about:'你此刻真实的状态，而不是你希望的状态', ask:'此刻最该做的是：先承认这张牌指出的那一面，再谈怎么改。' },
+      { t:'未来', about:'照眼下的势头走下去，正在成形的方向', ask:'这不是命定，而是惯性——想改结果，就从现在这个节点改。' } ] },
+
+  focus3: { name:'问题透视', n:3, desc:'现状 / 阻碍 / 建议，适合一个明确的困惑',
+    pos:[
+      { t:'现状', about:'你此刻所在的位置', ask:'先看清自己站在哪，比急着往前走更重要。' },
+      { t:'阻碍', about:'真正卡住你的那一层，通常不是你以为的那个', ask:'如果这张牌让你不舒服，那个不舒服的地方，往往就是卡点。' },
+      { t:'建议', about:'值得一试的姿态或行动', ask:'牌面给的是方向，具体那一步要你自己落地。' } ] },
+
+  cross5: { name:'十字牌阵', n:5, desc:'现状 / 阻碍 / 目标 / 建议 / 结果',
+    pos:[
+      { t:'现状', about:'你此刻所在的位置', ask:'先看清自己站在哪，比急着往前走更重要。' },
+      { t:'阻碍', about:'横在问题中间的那股力', ask:'横在中间的这件事，比你以为的更影响全局。' },
+      { t:'目标', about:'你意识上想要的东西', ask:'你真正想要的，可能和一开始以为的不一样——先分清"想要"和"应该"。' },
+      { t:'建议', about:'值得一试的姿态或行动', ask:'牌面给的是方向，具体那一步要你自己落地。' },
+      { t:'结果', about:'按现在的条件继续走下去的方向', ask:'结局是水到渠成的结果，不是判决书；它随你接下来的选择移动。' } ] },
+
+  decision: { name:'二选一', n:6, desc:'两个选项的助力与代价，各摆一边',
+    pos:[
+      { t:'现状', about:'你站在选择的哪个位置上', ask:'先承认自己确实在犹豫，犹豫本身不是错。' },
+      { t:'A 的助力', about:'选 A 你能借到的力、会变好的部分', ask:'这份助力是真实的，还是你希望它真实？' },
+      { t:'A 的代价', about:'选 A 要付的账、必须接受的部分', ask:'这个代价你付得起吗？付不起就不是好选项。' },
+      { t:'B 的助力', about:'选 B 你能借到的力、会变好的部分', ask:'如果 B 明显更轻松，是什么让你还在犹豫？' },
+      { t:'B 的代价', about:'选 B 要付的账、必须接受的部分', ask:'把两个代价放在一起比，哪个你更能长期忍。' },
+      { t:'决定的关键', about:'无论选哪条，都该守住的那条线', ask:'这张牌不是答案，是标准——用它去衡量 A 和 B。' } ] },
+
+  hexagram: { name:'六芒星', n:7, desc:'时间线 × 应对方式，结论落在中心',
+    pos:[
+      { t:'过去', about:'事情的起因，一路背到今天的旧账', ask:'可以问问自己：这件事里，你还没放下的是什么？' },
+      { t:'现在', about:'事情此刻所处的位置', ask:'把它和「你的真实心意」放在一起看：正在发生的，和你想要的，差多远？' },
+      { t:'近未来', about:'这条线延续下去，接下来几周正在成形的东西', ask:'这是未来几周的天气，不是判决。' },
+      { t:'对策', about:'值得一试的姿态或行动', ask:'逆位时，对策可能是停下、等待，或放掉某种做法。' },
+      { t:'环境与他人', about:'你之外的力量：对方的态度、时机、条件', ask:'你和周遭是在往同一个方向使劲吗？' },
+      { t:'你的真实心意', about:'嘴上说的之下的真实愿望', ask:'这是整组牌里最值得诚实面对的一张。' },
+      { t:'结论', about:'把时间、环境与你的回应放在一起，这件事正往哪里去', ask:'它是一条轨迹，不是判决。' } ] },
+
+  relation: { name:'关系牌阵', n:7, desc:'你、对方、关系本身，加期待与阻碍',
+    pos:[
+      { t:'你', about:'你在这段关系里的位置与状态', ask:'先看自己：你是带着什么进来的？' },
+      { t:'对方', about:'另一边的状态与态度（按你能感知到的读）', ask:'这里是提示，不是读心——它说的是你能观察到的那一面。' },
+      { t:'关系现状', about:'这段关系此刻真实的样子', ask:'把你感觉到的和这张牌对一对，哪里对不上？' },
+      { t:'你的期待', about:'你想要它变成什么样', ask:'这个期待是对方给得起的吗？' },
+      { t:'对方的期待', about:'对方想要它变成什么样', ask:'两个人的期待是同向的，还是互相错开的？' },
+      { t:'阻碍', about:'让关系卡住的那一层', ask:'这个阻碍是外部条件，还是两个人都不肯先动的部分？' },
+      { t:'走向', about:'按现在这样相处下去的方向', ask:'走向是惯性的结果，改相处方式就能改它。' } ] },
+
+  horseshoe: { name:'马蹄牌阵', n:7, desc:'七张铺开，从旧因一路看到结局',
+    pos:[
+      { t:'过去', about:'促成今天的旧因', ask:'可以问问自己：这件事里，你还没放下的是什么？' },
+      { t:'现在', about:'此刻的真实处境', ask:'先看清自己站在哪，比急着往前走更重要。' },
+      { t:'隐藏因素', about:'你还没看见、但正在起作用的东西', ask:'这张牌说的部分，你有没有一直在回避？' },
+      { t:'希望与恐惧', about:'你期待的和害怕的，常常是同一个东西', ask:'如果最坏的情况发生了，你还能承受吗？' },
+      { t:'他人的看法', about:'周围人怎么看你、怎么看这件事', ask:'哪些声音值得听，哪些只是噪音？' },
+      { t:'建议', about:'值得一试的姿态或行动', ask:'牌面给的是方向，具体那一步要你自己落地。' },
+      { t:'结果', about:'按现在的条件继续走下去的方向', ask:'结局是水到渠成的结果，不是判决书。' } ] },
+
+  celtic: { name:'凯尔特十字', n:10, desc:'十张深度牌阵，适合重大抉择',
+    pos:[
+      { t:'现状', about:'问题的核心，你此刻的位置', ask:'先看清自己站在哪，比急着往前走更重要。' },
+      { t:'横切', about:'横在核心上的那股力：障碍，或意外的助力', ask:'它是在挡你，还是在推你？' },
+      { t:'根基', about:'更深的、通常看不见的结构', ask:'更深的根源在这里：它通常不是新问题，而是老模式。' },
+      { t:'过去', about:'刚刚过去、仍在影响现在的事', ask:'可以问问自己：这件事里，你还没放下的是什么？' },
+      { t:'目标', about:'你意识上想要的东西', ask:'你真正想要的，可能和一开始以为的不一样。' },
+      { t:'近未来', about:'近期正在成形的变化', ask:'这是天气，不是判决。' },
+      { t:'自我', about:'你带着什么态度进来', ask:'你对这件事的态度，本身就在影响结果。' },
+      { t:'环境', about:'你之外的力量：人、时机、条件', ask:'外界条件不完全由你控制，但你可以选择怎么应对。' },
+      { t:'希望与恐惧', about:'期待与害怕，往往是同一个东西', ask:'你既期待又害怕的，往往是同一个东西。' },
+      { t:'结果', about:'前九张的条件延续下去的方向', ask:'助言一旦被采纳，这个结果就会变。' } ] }
+};
+
+/* ===================== 主题化解读模板（5 主题 × 5 类牌 × 正逆位） ===================== */
+const TOPIC_LINES = {
+  general: {
+    wands:{ up:['「{kw}」这一面正被放大：眼下真正推动事情的，是行动力与热情，适合主动出手。',
+                '「{kw}」意味着先动的人占优势：这类局面里，等一个"更好的时机"，通常等不到。'],
+            rev:['「{kw}」卡住了：想做却没动，或者动得太急、没有章法。',
+                 '火逆位多半是"想做但没劲"：不是能力问题，而是能量被别的事分走了。'] },
+    cups:{ up:['重心落在情感与关系上，「{kw}」是你真正的动力来源——因为在意，所以才有反应。',
+               '「{kw}」这一面在提醒你：这件事对你来说不只是利害问题，还关系到你在不在意。'],
+           rev:['情绪在替你拿主意，「{kw}」被压得太久，先安顿好感受，判断才会准。',
+                '水逆位常常是情绪积压：表面在谈事情，底下在谈感受，先处理底下那层。'] },
+    swords:{ up:['关键在思路与沟通：「{kw}」需要被说清楚，把问题拆开，局面就会松动。',
+                 '「{kw}」要用事实和语言处理：写下来、说清楚，它就没看起来那么大。'],
+             rev:['「{kw}」被情绪搅浑了：想得太多、说得太急，或者有人没把实话说全。',
+                  '风逆位是思维的绕圈：越想越乱，先只回答一个问题——最坏会怎样？'] },
+    pentacles:{ up:['落点在现实：钱、身体、时间安排——「{kw}」这件事只有落到具体处才算数。',
+                    '「{kw}」的答案在具体处：一个数字、一个日期、一份清单，比任何感觉都可靠。'],
+                rev:['现实条件在拖后腿：资源、体力或时间不足，「{kw}」被卡在条件上。',
+                     '土逆位多半是基础不牢：时间、钱、体力有一样跟不上，先把那一项补上。'] },
+    major:{ up:['这不是日常的小波动，而是人生某个阶段的主题，「{kw}」正是它的名字。',
+                '这张大牌把事情的分量抬高了：「{kw}」不是一次性的问题，而是一段需要走完的过程。',
+                '真正在起作用的，是更大的东西：「{kw}」——它关乎方向，而不是细节。',
+                '注意这张大牌的分量：「{kw}」说的是一段时间里的主命题，不会因为你想快点结束而提前结束。'],
+            rev:['你正站在阶段转换的门口，「{kw}」提醒你：旧的应对方式已经不够用了。',
+                 '有一处旧的结构正在松动，「{kw}」提示你先放下，再往前走。',
+                 '大牌逆位通常不是坏事，而是迟到：「{kw}」这一步你还没走完，所以它反复出现。'] }
+  },
+  love: {
+    wands:{ up:['感情里，这张牌讲的是主动与热度：带着「{kw}」往前走，把喜欢说出口、把行动做出来。',
+                '感情里的火是"想见你、想靠近"：与其分析对方什么意思，不如直接创造一次见面。'],
+            rev:['热情在降温，或方向不明：「{kw}」变成了冲动——别用急躁代替沟通，也别用沉默试探对方。',
+                 '火逆位在感情里常是"热得快冷得也快"：先看这股热情能维持多久，再谈承诺。'] },
+    cups:{ up:['情感是这张牌的主场：「{kw}」正在流动，坦诚表达会比反复揣测更靠近答案。',
+               '水在感情里就是心本身：「{kw}」说明这段关系还有真实的情感在流动，值得认真对待。'],
+           rev:['情绪被压住了，或你把对方的感受背成了自己的责任。「{kw}」需要先还给自己。',
+                '水逆位是情感被堵住：谁都不说，就都在猜，先让一个人把真话说出来。'] },
+    swords:{ up:['这段关系的关键在沟通与判断：关于「{kw}」的实话，说出来比在心里演一百遍有用。',
+                 '风在感情里是"把话说明白"：「{kw}」这件事，一次坦白胜过十次试探。'],
+             rev:['话可能说重了，或者该说的都没说。「{kw}」成了误会，需要一次摊开来谈。',
+                  '风逆位常常是话已经伤人了：先道歉或先停火，再谈对错。'] },
+    pentacles:{ up:['关系的安全感来自具体与稳定：日常的兑现、时间的分配、钱的安排，「{kw}」要在生活里看得见。',
+                    '土在感情里是"过日子"：能不能一起安排时间与钱，比说多少情话更能说明问题。'],
+                rev:['现实层面的失衡正在影响感情——距离、金钱或节奏。「{kw}」被现实消耗，需要重新商量。',
+                     '土逆位是现实压过感情：距离、钱、家人、作息，这些具体的事正在消耗你们。'] },
+    major:{ up:['这不是一时的心情起伏，而是一段关系里的阶段性课题，「{kw}」就是这道题的名字。',
+                '放在感情里，这张大牌说的是一次结构性的转变：「{kw}」不是偶然的情绪，而是关系本身在要求新的相处方式。',
+                '感情走到这里，已经不只是"要不要"的问题。「{kw}」提醒你：真正被考验的，是你愿不愿意承担选择的后果。',
+                '在感情里，这张大牌指向关系形态的改变：「{kw}」要的不是一句承诺，而是相处方式的重新安排。'],
+            rev:['关系走到需要转弯的地方，「{kw}」说明旧的相处方式已经不够用了。',
+                 '这段关系里有某处被卡住了，「{kw}」是提示：先松开一个执念，才谈得上继续。',
+                 '感情里的大牌逆位，多是你已经在心里做了决定，只是还没说出口——「{kw}」在等这句话。'] }
+  },
+  career: {
+    wands:{ up:['工作上的机会要靠动作争取：「{kw}」这件事，主动提案比等安排更有效。',
+                '职场里的火是"抢在前面"：这件事上，先开口的人拿到的不是机会，是定义权。'],
+            rev:['冲劲有了出口问题：「{kw}」忙得很凶却不在关键处，先对齐目标再加速。',
+                 '火逆位在职场上常是"忙而无功"：先停一件低价值的事，比再加把劲有用。'] },
+    cups:{ up:['职场里真正影响你的不是流程，而是人。「{kw}」要靠关系推动，关系顺了事才顺。',
+               '职场里的水是"人和"：这道题表面关于能力，实际上关于谁愿意帮你。'],
+           rev:['人情消耗过重，「{kw}」被情绪带走——别把太多感受带进工作判断里。',
+                '水逆位多半是人情账没算清：先把那句该说的软话说掉，事情才推得动。'] },
+    swords:{ up:['这是一道需要理性拆解的题：把「{kw}」定标准、讲逻辑、划清责任，效率自然回来。',
+                 '职场里的风是"规则与表达"：把标准、权限、时间点写清楚，争论会少一半。'],
+             rev:['沟通出了偏差：「{kw}」上信息不对称、口径不一，先把事实对齐。',
+                  '风逆位是信息战：你听到的版本可能不全，先去找一手信息。'] },
+    pentacles:{ up:['事业的重心在实打实的产出：「{kw}」只有变成技能、作品或可量化的成绩，才是筹码。',
+                    '职场里的土是"可交付"：这件事最终会以成果、数字或作品的形式被评判。'],
+                rev:['投入与回报不成比例：「{kw}」需要重新核算时间成本与成长性。',
+                     '土逆位是投入产出不对等：先算清这份工作给你的成长与回报，再决定要不要加码。'] },
+    major:{ up:['这不是一次普通的岗位波动，而是职业方向上的一道选择题，「{kw}」正是题眼。',
+                '放在事业里，这张大牌指向一次结构性调整：「{kw}」不是一时的顺逆，而是路径本身需要重设。',
+                '职业上真正的变量在这里：「{kw}」决定的不只是这一份工作，还有你接下来几年的重心。',
+                '职场上出现这张大牌，意味着评价标准变了：「{kw}」不再是做得更好，而是做对的事。'],
+            rev:['你的职业路径正被重新定义，「{kw}」说明旧的定位已经装不下现在的你。',
+                 '事业上有一处明显的卡顿，「{kw}」提示：先承认现有限制，再谈突破。',
+                 '事业上的大牌逆位，往往是被外部条件按住：「{kw}」不是你不能，而是时机与位置还没对上。'] }
+  },
+  money: {
+    wands:{ up:['钱要靠动作去挣：「{kw}」这件事越主动越有回音，谈、推、落地。',
+                '钱上的火是"开源"：这道题的重点不是省，而是多一个进项，或者一次谈价。'],
+            rev:['花得比进得快，或投入太急没收成：「{kw}」先踩一脚刹车。',
+                 '火逆位在钱上多是冲动支出：给自己一个 24 小时冷静期，再决定买不买。'] },
+    cups:{ up:['财务决定被情绪牵着走——想犒赏自己、想为在意的人花钱。「{kw}」要先分清需要与想要。',
+               '钱上的水是"情绪价值"：这笔钱买的其实是安心或体面，先承认这一点，再算账。'],
+           rev:['情绪化消费或人情支出在扩大，「{kw}」别用花钱来解决心情问题。',
+                '水逆位是"用花钱治心情"：账单会替情绪记账，先停一停。'] },
+    swords:{ up:['该把账算清楚了：数字、条款、风险。「{kw}」需要白纸黑字看一遍。',
+                 '钱上的风是"条款与风险"：合同、利率、违约条件，逐条读一遍。'],
+             rev:['账目混乱、信息不全，「{kw}」里可能有个坑你还没看见。',
+                  '风逆位是信息不对称：有个关键数字你还没拿到，别急着签字。'] },
+    pentacles:{ up:['这是关于现金流的牌：稳定进项、可控支出、扎实积累。「{kw}」比任何风口都可靠。',
+                    '钱上的土是"结构"：收入几条腿、支出哪几块，画出来就看清了。'],
+                rev:['结构性问题浮现：负债、固定支出或收入单一。「{kw}」需要一次动手术式的调整。',
+                     '土逆位是"地基松了"：负债、固定支出或单一收入，先补最薄的那块板。'] },
+    major:{ up:['金钱在这里只是一面镜子，真正在动的是你对安全感与价值的定义，「{kw}」是关键词。',
+                '这不是一次普通的收支起伏，而是财务结构的问题：「{kw}」要求你重新安排钱的来源与去向。',
+                '钱的事被放大了：「{kw}」背后是你对风险的态度，先把这一层想清楚。',
+                '财务上的这张大牌指向结构而非数额：「{kw}」真正在问的是，你把安全感押在了什么上面。'],
+            rev:['财务观正在被推翻重建，「{kw}」提示旧的方式恐怕难以延续。',
+                 '财务上有一处被忽略的漏洞，「{kw}」说明该停下来重算，而不是继续加码。',
+                 '钱上的大牌逆位，多半是旧账在要求清算：「{kw}」提醒你先补过去的洞，再谈新的计划。'] }
+  },
+  health: {
+    wands:{ up:['身体需要动起来：运动、出门、把能量放出去。「{kw}」郁着反而更累。',
+                '身体上的火是"代谢与活力"：动起来、出点汗、见见太阳，比补品直接。'],
+            rev:['过劳与亢奋交替，「{kw}」在透支而非锻炼，节奏要降下来。',
+                 '火逆位是"耗过头"：不是缺能量，是能量被透支了，先把节奏降下来。'] },
+    cups:{ up:['情绪与身体在这里是同一件事：把憋着的感受说出来，「{kw}」往往就轻了一半。',
+               '身体上的水是"情绪与睡眠"：心里那件没说出口的事，常常就是失眠的原因。'],
+           rev:['情绪内耗正在转成身体的疲惫与失眠，「{kw}」别硬扛。',
+                '水逆位是情绪淤积：找人说说，或者写下来，别让它在身体里存着。'] },
+    swords:{ up:['问题可能在“想太多”：焦虑、失眠、反复自查。「{kw}」先让神经松下来。',
+                 '身体上的风是"神经"：焦虑会让身体替你报警，先给神经松绑。'],
+             rev:['精神压力已经影响到睡眠与注意力，「{kw}」需要正式地休息与求助。',
+                  '风逆位是"想得太多"：反复自查只会更紧张，先把检查停一停。'] },
+    pentacles:{ up:['身体是最好的账本：睡眠、饮食、作息。「{kw}」把这三件具体的事调回来。',
+                    '身体上的土是"作息与饮食"：睡眠、三餐、久坐，这三件事决定你的底子。'],
+                rev:['长期的生活习惯在收利息了，「{kw}」需要一次真正的检查与调整。',
+                     '土逆位是"习惯在收利息"：某个长期习惯该改了，身体已经在提醒。'] },
+    major:{ up:['这不是小毛病，而是身体在提醒你生活方式的某个根本问题，「{kw}」正是提示。',
+                '身体给出的是一份体检报告式的提醒：「{kw}」对应的是长期习惯，不是一次偶然。',
+                '这张大牌把身体和人生节奏连在一起：「{kw}」说明你需要的是生活方式的调整，而不只是症状处理。',
+                '身体给的是长期信号：「{kw}」对应的是你这一年怎么过日子，而不是这两天的状态。'],
+            rev:['身体已经发出过信号，「{kw}」被你忽略了太久，现在该认真对待。',
+                 '有一处长期被压下去的疲惫，「{kw}」提醒你别再用意志力硬撑。',
+                 '健康上的大牌逆位，是身体在要求你改变节奏：「{kw}」再拖下去，代价会变大。'] }
+  }
+};
+
+const TOPIC_CLOSE = {
+  general:'综合来看，这段时间的关键词是「先稳住，再往前」——不急着要一个结果，先把脚下这一步走实。',
+  love:'回到感情本身：你要的不是一个完美答案，而是一个你愿意承担的选择。',
+  career:'回到工作上：把这组牌当成一次路线复核，而不是一份判决。',
+  money:'回到钱上：先看清现金流与真实需求，再谈机会与扩张。',
+  health:'回到身体上：它比任何牌都诚实。累了就休息，别用意志力硬撑。'
+};
+
+const SUIT_ACTION = {
+  wands:'把想法变成一次具体的行动：今天就约、就发、就开口，别只在心里演。',
+  cups:'先把感受说清楚——找一个具体的人，用一句不带指责的话。',
+  swords:'把问题写成两栏：可控的、不可控的，然后只处理左边那一栏。',
+  pentacles:'打开账目与日程做一次清点：钱花在哪、时间给了谁，数字会告诉你真相。',
+  major:'给自己留出一段不被打扰的时间，把这件事从头想一遍，再决定下一步。'
+};
+
+const TOPIC_ACTION = {
+  love:'在感情上，先问自己要什么，再问对方能给什么——顺序反了，怎么选都委屈。',
+  career:'在工作上，先把可交付的成果列出来，再去谈条件与位置。',
+  money:'在钱上，先保证现金流安全，再考虑收益与机会。',
+  health:'在身体上，先睡够、吃好、动一动，别靠意志力顶着。',
+  general:null
+};
+
+/* ===================== 牌理知识库 ===================== */
+const NUM_MEANING = {
+  1:{t:'起始与种子', d:'一股新能量刚落地，什么都还没成形，所以可能性最大，也最不稳。'},
+  2:{t:'平衡与对峙', d:'两股力量在拉扯，或在试探能不能合作；这时候的选择会定下方向。'},
+  3:{t:'生长与回应', d:'事情第一次有了回音，开始长出来，但还需要人继续照料。'},
+  4:{t:'结构与稳定', d:'想把东西固定下来——好处是稳，风险是僵。'},
+  5:{t:'冲突与变动', d:'稳定被打破，摩擦出现；这是必经的调整，不是失败。'},
+  6:{t:'修复与和谐', d:'重新取得平衡，或者旧的债要还；关系与秩序在这一格被重新谈一次。'},
+  7:{t:'评估与坚持', d:'投入之后回头看：方法对不对、还要不要继续。'},
+  8:{t:'精进与加速', d:'熟练、重复、推进；靠的是工夫，不是灵感。'},
+  9:{t:'临近完成', d:'只差最后一步，也往往是最累的一步。'},
+  10:{t:'完成与交替', d:'一个周期走到尽头，接下来是收尾与交棒。'}
+};
+
+const COURT_MEANING = {
+  侍从:{t:'学习者', d:'好奇、试探、带着消息来；经验不足，但方向可能是对的。'},
+  骑士:{t:'行动者', d:'推进、执着、速度很快；也容易走极端或半途换道。'},
+  王后:{t:'内在的掌握', d:'感受力强，能把能量用在自己人和日常上；是"照顾"的姿态。'},
+  国王:{t:'外在的掌握', d:'对局面负责，讲规则、下判断；是"主持"的姿态。'}
+};
+
+const MAJOR_SEG = {
+  early:{name:'自我成形', q:'「我是谁、我要什么」'},
+  mid:{name:'面对世界', q:'「我怎么和世界打交道」'},
+  late:{name:'整合与超越', q:'「我怎么放下、怎么完成」'}
+};
+
+const MISSING_EL = {
+  火:'没有火，行动力缺席——事情容易停在"想清楚再说"，其实缺的只是先动一下。',
+  水:'没有水，情绪与感受被排除在决策之外，这往往是最容易被忽略的隐患：你算得很清楚，但心里不服。',
+  风:'没有风，缺少梳理与沟通，模糊的部分会一直模糊下去，需要有人先把话说开。',
+  土:'没有土，落不了地——缺一个具体的时间、数字或承诺，讲得再好也悬在空中。'
+};
+
+const COLS = {1:1,3:3,5:5,6:3,7:4,8:4,10:5};
+const COLS_M = {1:1,3:3,5:3,6:2,7:2,8:2,10:2};
+
+/* 每张牌的一句具体做法 */
+const CARD_ADV = {
+  '愚人':'先迈出最小的一步，别等准备好。',
+  '魔术师':'把手上的资源列出来，今天就用掉一个。',
+  '女祭司':'先别表态，给自己一晚安静。',
+  '皇后':'好好吃饭、好好睡，先把身体养回来。',
+  '皇帝':'定一条规则，然后自己先守。',
+  '教皇':'找一个有经验的人，问一个具体的问题。',
+  '恋人':'把两个选项写下来，只选一个。',
+  '战车':'定一个 30 天的目标，中途不改道。',
+  '力量':'对最想发火的那件事，先忍 24 小时。',
+  '隐者':'关掉消息提醒，独处半天。',
+  '命运之轮':'顺着已经出现的窗口走，别逆势硬推。',
+  '正义':'把该谈的条件摆到桌面上，白纸黑字。',
+  '倒吊人':'暂停一个决定，换一个角度重看。',
+  '死神':'结束一件早该结束的事，仪式感地告别。',
+  '节制':'把两件事的比例调一调，别走极端。',
+  '恶魔':'找出那个让你离不开的东西，先承认它。',
+  '高塔':'主动拆掉不牢靠的部分，别等它塌。',
+  '星星':'把长期想做的事写成一句愿景。',
+  '月亮':'在雾里别做重大决定，先收集信息。',
+  '太阳':'把好消息说出去，坦率一点。',
+  '审判':'做一次复盘，把旧账结清。',
+  '世界':'给这件事一个正式的收尾。',
+
+  '权杖首牌':'今天就开个头，哪怕只有十分钟。',
+  '权杖二':'画一张路线图，标出下一步。',
+  '权杖三':'发出那条消息，然后等回音。',
+  '权杖四':'把成果摆出来，允许自己庆祝。',
+  '权杖五':'挑一场值得打的仗，其余的放下。',
+  '权杖六':'让别人看见你的成果。',
+  '权杖七':'守住最重要的那一块，其余可以让。',
+  '权杖八':'别拖，今天就把该发的发出去。',
+  '权杖九':'留一分力气，别把最后一程跑崩。',
+  '权杖十':'分掉一半担子，明确说出"我需要帮忙"。',
+  '权杖侍从':'先做一个小实验，验证这个想法。',
+  '权杖骑士':'冲之前，先确认方向对不对。',
+  '权杖王后':'站到前面去，别把自己藏起来。',
+  '权杖国王':'用一句话讲清你要去哪。',
+
+  '圣杯首牌':'说一句真心话，把心打开一点。',
+  '圣杯二':'约那个人，一对一地聊。',
+  '圣杯三':'去见朋友，别一个人扛。',
+  '圣杯四':'换一件小事做，打破钝感。',
+  '圣杯五':'数一数还剩下的，而不是失去的。',
+  '圣杯六':'联系一个很久没联系的人。',
+  '圣杯七':'把想要的写成三条，删掉两条。',
+  '圣杯八':'允许自己离开，不用解释太多。',
+  '圣杯九':'为自己庆祝一次，别急着奔下一个目标。',
+  '圣杯十':'安排一顿家里的饭。',
+  '圣杯侍从':'把感受写下来，或者画出来。',
+  '圣杯骑士':'表达心意，但看行动跟不跟得上。',
+  '圣杯王后':'先照顾自己的情绪，再照顾别人。',
+  '圣杯国王':'用理解代替控制，先听完再说。',
+
+  '宝剑首牌':'写下一句你一直不敢说的实话。',
+  '宝剑二':'摘下眼罩，先看那个你回避的选项。',
+  '宝剑三':'允许自己难过一天，别硬撑。',
+  '宝剑四':'请一天假，什么都不做。',
+  '宝剑五':'停止这场争论，认输也是一种赢。',
+  '宝剑六':'换个环境待两天。',
+  '宝剑七':'检查有没有一件事你在骗自己。',
+  '宝剑八':'写下你以为的限制，逐条验证真假。',
+  '宝剑九':'把担心写出来，天亮后再看。',
+  '宝剑十':'承认它结束了，然后收拾现场。',
+  '宝剑侍从':'先问三个问题，再下结论。',
+  '宝剑骑士':'话到嘴边留三秒。',
+  '宝剑王后':'划一条界限，并且说出来。',
+  '宝剑国王':'用规则和事实说话，不带情绪。',
+
+  '星币首牌':'把机会落到一个具体的日期上。',
+  '星币二':'减少一件同时在办的事。',
+  '星币三':'找一个人合作，把标准对齐。',
+  '星币四':'松开一样抓得太紧的东西。',
+  '星币五':'开口求助，找一个具体的人。',
+  '星币六':'算一算付出与回报是否对等。',
+  '星币七':'检视方法，而不是继续等。',
+  '星币八':'每天固定一小时，专注打磨。',
+  '星币九':'花一笔钱在自己身上，别内疚。',
+  '星币十':'做一份长期计划，写下来。',
+  '星币侍从':'报一门课，或者开始练基本功。',
+  '星币骑士':'把节奏放慢，但别停。',
+  '星币王后':'整理账目与生活，先把地扫干净。',
+  '星币国王':'用长期视角做这一个决定。'
+};
+
+/* 大阿卡纳的画面意象 */
+const CARD_IMG = {
+  '愚人':'悬崖边，白玫瑰在手，小狗在脚边吠叫。',
+  '魔术师':'桌上摆满四元素，头顶悬着无限符号。',
+  '女祭司':'坐在黑白双柱之间，膝上摊着未翻的卷轴。',
+  '皇后':'麦田与石榴袍，身后是丰饶的森林。',
+  '皇帝':'石座上披甲而坐，脚边是公羊头。',
+  '教皇':'三重冠，两名信徒跪在阶下。',
+  '恋人':'天使在上方张开双臂，男女相对而立。',
+  '战车':'黑白两兽拉动战车，车夫手执权杖。',
+  '力量':'女子轻抚狮子的下颚，头顶是无限符号。',
+  '隐者':'提灯独行于雪峰，灯里藏着一颗星。',
+  '命运之轮':'轮盘转动，四角是四种生灵。',
+  '正义':'一手持剑一手持天平，身后是帷幕。',
+  '倒吊人':'单脚倒悬于 T 形木架，神情平静。',
+  '死神':'白马上的骷髅举着黑旗，远方日出。',
+  '节制':'天使一足在水中一足在岸，两杯水相倒。',
+  '恶魔':'男女被锁链系于方台，锁链其实是松的。',
+  '高塔':'雷电击中塔顶，王冠坠落，两人跳下。',
+  '星星':'女子在池边倒水，天上一颗大星与七小星。',
+  '月亮':'两犬对月长嚎，一只螯虾爬出水池。',
+  '太阳':'孩童骑白马，向日葵墙后是烈日。',
+  '审判':'天使吹号，棺中人举臂回应。',
+  '世界':'花环中起舞的人，四角是四福音兽。'
+};
+
+/* ===================== 小工具 ===================== */
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function isMajor(c){ return typeof c.suit === 'undefined'; }
+function topicText(k){ const t = TOPICS.find(x=>x.k===k); return t ? t.t : '综合运程'; }
+function dateStr(ts){
+  const d = new Date(ts);
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function firstSentence(t){ return String(t).split('。')[0] + '。'; }
+
+function faceInner(c, rev){
+  return `<div class="fv${rev?' rev':''}">
+    <span class="num">${esc(c.num)}</span>
+    <svg class="glyph"><use href="#ico-${c.ico}"/></svg>
+    <span class="cname">${esc(c.n)}</span>
+  </div>`;
+}
+
+function topicLine(card, rev, topicKey, off){
+  const table = TOPIC_LINES[topicKey] || TOPIC_LINES.general;
+  const key = isMajor(card) ? 'major' : card.suit;
+  let tpl = (table[key] || table.major)[rev ? 'rev' : 'up'];
+  if(Array.isArray(tpl)){
+    const idx = isMajor(card) ? card.arc : (COURT_MEANING[card.num] ? 11 + Object.keys(COURT_MEANING).indexOf(card.num) : (card.num === 'A' ? 1 : Number(card.num) || 1));
+    tpl = tpl[(idx + (off||0)) % tpl.length];
+  }
+  return tpl.replace(/\{kw\}/g, card.kw[0]);
+}
+
+/* ===================== 状态 ===================== */
+const state = { topic:'general', spread:'time3', question:'', picks:[], flipped:0 };
+
+/* ===================== 首页 ===================== */
+const SAMPLE_Q = [
+  '这段感情还值得我继续投入吗？',
+  '今年适合换一份工作吗？',
+  '手头的钱什么时候能松一点？',
+  '最近总是很累，身体在提醒我什么？'
+];
+
+function initHome(){
+  const sc = document.getElementById('sampleChips');
+  sc.innerHTML = SAMPLE_Q.map((q,i)=>`<button class="chip" data-i="${i}">${esc(q)}</button>`).join('');
+  sc.onclick = e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    document.getElementById('question').value = SAMPLE_Q[+b.dataset.i];
+    document.getElementById('question').focus();
+  };
+
+  const tc = document.getElementById('topicChips');
+  tc.innerHTML = TOPICS.map(t=>`<button class="chip${t.k===state.topic?' on':''}" data-k="${t.k}">${t.t}</button>`).join('');
+  tc.onclick = e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    state.topic = b.dataset.k;
+    [...tc.children].forEach(c=>c.classList.toggle('on', c.dataset.k===state.topic));
+  };
+
+  const sl = document.getElementById('spreadList');
+  sl.innerHTML = Object.entries(SPREADS).map(([k,s])=>`
+    <button class="spread${k===state.spread?' on':''}" data-k="${k}">
+      <span class="sn">${s.name}<span class="cnt">${s.n} 张</span></span>
+      <span class="sd">${s.desc}</span>
+    </button>`).join('');
+  sl.onclick = e => {
+    const b = e.target.closest('.spread'); if(!b) return;
+    state.spread = b.dataset.k;
+    [...sl.children].forEach(c=>c.classList.toggle('on', c.dataset.k===state.spread));
+  };
+
+  document.getElementById('btnStart').onclick = startDraw;
+}
+
+/* ===================== 洗牌 / 抽牌 ===================== */
+function startDraw(){
+  const qEl = document.getElementById('question');
+  const raw = qEl.value.trim();
+  state.question = raw || `此刻，关于${topicText(state.topic)}，我最需要知道的是什么？`;
+
+  const n = SPREADS[state.spread].n;
+  const idx = CARDS.map((_,i)=>i);
+  for(let i=idx.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+  state.picks = idx.slice(0,n).map(i=>({ i, rev: Math.random() < 0.38 }));
+  state.flipped = 0;
+
+  renderDraw();
+  showView('draw');
+}
+
+function renderDraw(){
+  const s = SPREADS[state.spread], n = s.n;
+  document.getElementById('drawMeta').textContent = `${s.name} · ${n} 张 · ${topicText(state.topic)}`;
+  document.getElementById('drawQuestion').textContent = state.question;
+  document.getElementById('drawHint').textContent = `深呼吸，按顺序点开每一张牌 · 共 ${n} 张`;
+  document.getElementById('btnRead').disabled = true;
+
+  const grid = document.getElementById('dealGrid');
+  grid.className = 'deal' + (n===1 ? ' single' : '') + (state.spread==='hexagram' ? ' star' : '');
+  grid.style.setProperty('--pc', String(COLS[n] || 4));
+  grid.style.setProperty('--pcm', String(COLS_M[n] || 2));
+  grid.innerHTML = state.picks.map((p,i)=>`
+    <div class="slot" data-slot="${i}">
+      <button class="tcard" data-i="${i}" aria-label="翻开第 ${i+1} 张牌 · ${s.pos[i].t}" style="animation-delay:${i*80}ms">
+        <div class="inner">
+          <div class="face back"><svg><use href="#ico-star"/></svg></div>
+          <div class="face front">${faceInner(CARDS[p.i], p.rev)}</div>
+        </div>
+      </button>
+      <span class="pos-label">${i+1} · ${s.pos[i].t}</span>
+    </div>`).join('');
+
+  grid.onclick = e => {
+    const btn = e.target.closest('.tcard'); if(!btn || btn.classList.contains('flipped')) return;
+    btn.classList.add('flipped');
+    const slot = btn.closest('.slot');
+    slot.classList.add('done');
+    state.flipped++;
+    if(state.flipped === n){
+      const b = document.getElementById('btnRead');
+      b.disabled = false;
+      setTimeout(()=>{ try{ b.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(_){} }, 420);
+      document.getElementById('drawHint').textContent = '牌面已齐，看看它们在对你说什么';
+    } else {
+      document.getElementById('drawHint').textContent = `已翻开 ${state.flipped} / ${n} 张`;
+    }
+  };
+}
+
+/* ===================== 生成解读 ===================== */
+function cardLogic(c){
+  if(isMajor(c)){
+    const seg = c.arc <= 6 ? MAJOR_SEG.early : (c.arc <= 13 ? MAJOR_SEG.mid : MAJOR_SEG.late);
+    const tail = c.arc % 2
+      ? '所以它的分量比一张小牌重得多，通常指向一个阶段的主题，而不是一时的情绪。'
+      : '这也是它比小牌"重"的原因：大牌讲的是过程，小牌讲的是当下这一下。';
+    return `大阿卡纳第 ${c.arc} 号，落在愚人之旅的「${seg.name}」这一段——它问的是${seg.q}。${tail}`;
+  }
+  if(COURT_MEANING[c.num]){
+    const cm = COURT_MEANING[c.num];
+    const ci = Object.keys(COURT_MEANING).indexOf(c.num) + ['wands','cups','swords','pentacles'].indexOf(c.suit);
+    const tail = ci % 2
+      ? '宫廷牌往往指向一个具体的人，或者你打算用什么姿态进场。'
+      : '宫廷牌多半在说「人」——某个人的态度，或你在这件事里采取的姿势。';
+    return `${SUITS[c.suit].name}牌的${cm.t}：${cm.d}${tail}`;
+  }
+  const n = c.num === 'A' ? 1 : Number(c.num);
+  const nm = NUM_MEANING[n] || NUM_MEANING[1];
+  const joins = [
+    '两件事叠在一起，这张牌的核心就是——' + nm.d,
+    '花色定性质、数字定阶段，合起来的意思是——' + nm.d,
+    '把这两层叠起来看，就是：' + nm.d
+  ];
+  return `${SUITS[c.suit].name}（${SUITS[c.suit].el}）的第 ${n} 张：${SUITS[c.suit].el}元素讲的是${SUITS[c.suit].domain}，数字 ${n} 代表${nm.t}。${joins[n % 3]}`;
+}
+
+function posLine(pos, rev, idx){
+  const UP = [
+    '这股能量是明明白白摆在这里的，不需要你额外用力去证明',
+    '情况比你以为的更坦率——它已经在那儿了，只是还没被你承认',
+    '这里的能量是顺的：牌面没有遮挡它，你只要认下来，它就会往前走'
+  ];
+  const REV = [
+    '这股能量没有顺畅地表达出来，而是转成了内耗、延迟，或者用力过猛',
+    '它是"卡住"的：不是没有发生，而是用错了方向或用错了力气',
+    '这股能量被压住了——要么是别人的期待，要么是你自己的顾虑',
+    '这个位置上的牌是倒的，说明事情还差一个环节才能收尾'
+  ];
+  const arr = rev ? REV : UP;
+  return `${pos.t}位看的是${pos.about}。这张牌落在这里，说明${arr[(idx||0) % arr.length]}。`;
+}
+
+function interaction(items, i){
+  const it = items[i], c = it.card;
+  const same = items.filter(x=>!isMajor(x.card) && x.card.suit === c.suit).length;
+  const majors = items.filter(x=>isMajor(x.card)).length;
+  const prev = items[i-1], next = items[i+1];
+  const last = items[items.length-1];
+  if(!isMajor(c) && same >= 3){
+    const first = items.findIndex(x=>!isMajor(x.card) && x.card.suit === c.suit);
+    if(first === i)
+      return `这一组里${SUITS[c.suit].name}出现了 ${same} 次，它已经不是单张的情绪，而是整件事的主旋律——读这张时要连着另外几张一起看。`;
+    return `它和第 ${first+1} 张同属${SUITS[c.suit].name}：同一股能量在这个位置又冒了一次头，说明这件事在不同环节上反复要你面对同一个功课。`;
+  }
+  if(isMajor(c) && majors >= 3){
+    const firstM = items.findIndex(x=>isMajor(x.card));
+    if(firstM === i)
+      return `牌阵里大阿卡纳有 ${majors} 张，这张的分量被一起放大了：它说的不是"会不会发生"，而是"你正处在哪个阶段"。`;
+    const k = items.slice(0, i+1).filter(x=>isMajor(x.card)).length;
+    const segNote = [
+      '',
+      '它不算最重的那张，却是承上启下的一环——前面讲到的东西，要靠它落到下一步。',
+      '到这里事情的性质已经变了，它更像整件事的底片：结局的样子，先在它身上显了一次。',
+      '大牌堆到这个数量，说明这已经不是靠技巧能解决的题，而要靠一次阶段性的选择。'
+    ][Math.min(k-1, 3)];
+    return `它是这组里的第 ${k} 张大牌。${segNote}`;
+  }
+  if(prev && prev.rev && it.rev)
+    return `它和上一张都是逆位，说明这一段是连着的堵点——解开一个，另一个也会跟着松。`;
+  if(next && !isMajor(c) && !isMajor(next.card) && next.card.suit === c.suit)
+    return `它和下一张同属${SUITS[c.suit].name}：表面上是两件事，底层是同一股能量在往前推。`;
+  if(items.length >= 5 && i !== items.length-1 && last && !isMajor(c) && !isMajor(last.card) && last.card.suit === c.suit)
+    return `它和最后的「${last.pos.t}」是同一个花色：开头与结尾在互相呼应，这件事最后大概率会回到同一个主题上。`;
+  return null;
+}
+
+function makeReading(spreadKey, topicKey, q, picks){
+  const s = SPREADS[spreadKey];
+  const used = new Set();
+  const items = picks.map((p,i)=>{
+    const c = CARDS[p.i];
+    return {
+      card:c, rev:p.rev, pos:s.pos[i],
+      core: p.rev ? c.rev : c.up,
+      line: (()=>{ let t = topicLine(c, p.rev, topicKey), off = 1;
+        while(used.has(t) && off < 4){ t = topicLine(c, p.rev, topicKey, off); off++; }
+        used.add(t); return t; })(),
+      logic: cardLogic(c),
+      note: posLine(s.pos[i], p.rev, i),
+      adv: CARD_ADV[c.n] || '先把这一步做完，再谈下一步。'
+    };
+  });
+  items.forEach((it,i)=>{ it.inter = interaction(items, i); });
+  return { spread:spreadKey, topic:topicKey, q, picks, items, ts:Date.now() };
+}
+
+function buildSynth(rd){
+  const items = rd.items, total = items.length;
+  const majorList = items.filter(x=>isMajor(x.card));
+  const revs = items.filter(x=>x.rev);
+  const counts = { wands:0, cups:0, swords:0, pentacles:0 };
+  items.forEach(x=>{ if(!isMajor(x.card)) counts[x.card.suit]++; });
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const present = sorted.filter(x=>x[1] > 0);
+  const domKey = present.length ? present[0][0] : 'major';
+  const domN   = present.length ? present[0][1] : 0;
+  const last = items[items.length-1], first = items[0];
+  const p = [];
+
+  /* —— 单张：不做结构分析 —— */
+  if(total === 1){
+    const it = items[0];
+    const S = isMajor(it.card) ? null : SUITS[it.card.suit];
+    p.push(`单张牌看的是一股整体能量，不必拆解结构：今天的关键词是「<b>${it.card.kw.join('、')}</b>」，${isMajor(it.card) ? '而且它来自大阿卡纳，分量比日常的情绪要重一些。' : `属于${S.name}（${S.el}）的领域——${S.domain}。`}`);
+    p.push(`它落在「${it.pos.t}」的位置上，意味着今天真正的变量不在外面发生了什么，而在你带着什么状态去过这一天。同一件事，用这张牌的状态去接，结果会完全不一样。`);
+    p.push(it.rev
+      ? `逆位是提醒：这股能量今天可能不太顺，会以延迟、反复或内在拉扯的方式出现。看见了就已经改了一半——别硬顶，绕开它走。`
+      : `正位说明这股能量是顺的，可以放心借它做事。今天适合把一直想动的那件事，往前推一小步。`);
+    p.push(`不用把今天过成答案，先把它过成一次观察。晚上回来看这张牌，你多半会读到不一样的东西。`);
+
+    const advice = [
+      TOPIC_ACTION[rd.topic] || (S ? SUIT_ACTION[it.card.suit] : SUIT_ACTION.major),
+      `具体一步：${it.adv}`
+    ];
+    return `<h3>综合解读</h3>
+      ${p.map(x=>`<p>${x}</p>`).join('')}
+      <h3 style="margin-top:26px">今天可以做的两件事</h3>
+      <ul class="advice">${advice.map(a=>`<li>${a}</li>`).join('')}</ul>
+      <p class="closing">${TOPIC_CLOSE[rd.topic] || TOPIC_CLOSE.general}</p>`;
+  }
+
+  /* 1. 能量基调 */
+  if(majorList.length / total >= 0.5){
+    p.push(`这组牌里大阿卡纳占了 <b>${majorList.length}/${total}</b>，这不是一件可以随手绕过的小事——它牵动的是你的选择与方向感，而不是一时的运气。大牌出现得多，通常意味着你正站在某个阶段的门口：退回去要付代价，往前走也要付代价。`);
+  } else if(majorList.length === 0){
+    p.push(`这组牌全部来自小阿卡纳，说明问题主要落在具体操作层面：怎么沟通、怎么安排时间与钱、怎么把某句话说到位。这类牌的好处是——<b>你改动作，结果就会变</b>，不必等命运安排。`);
+  } else {
+    p.push(`大阿卡纳 ${majorList.length} 张、小牌 ${total - majorList.length} 张，方向与执行各占一半：你既需要想清楚"要什么"，也需要把想法落成"下一步做什么"。只做其中一半，事情都推不动。`);
+  }
+
+  /* 2. 领域重心 */
+  if(present.length === 0){
+    p.push(`整组牌由大阿卡纳构成，能量集中而强势：这件事带着某种"绕不开"的意味，与其想办法回避，不如正面处理。`);
+  } else if(domN >= 2){
+    const S = SUITS[domKey];
+    p.push(`出现最多的是 <b>${S.name}（${S.el}）</b>，共 ${domN} 张，重心明确落在${S.domain}上。也就是说，这件事的突破口不在别处，就在这个领域里——先把这个方向上的事理顺，其他的会跟着松动。`);
+  } else if(present.length === 2){
+    const A = SUITS[present[0][0]], B = SUITS[present[1][0]];
+    p.push(`牌面主要落在 <b>${A.name}</b> 与 <b>${B.name}</b> 两个方向：${A.domain}、${B.domain}这两条线彼此牵连——只处理其中一条，另一条会把问题再带回来。`);
+  } else {
+    const S = SUITS[present[0][0]];
+    p.push(`牌面主要集中在 <b>${S.name}（${S.el}）</b>：${S.domain}，是唯一需要你聚焦的地方，其余的都排在它后面。`);
+  }
+
+  /* 3. 元素平衡 */
+  const els = { 火:counts.wands, 水:counts.cups, 风:counts.swords, 土:counts.pentacles };
+  const missing = Object.entries(els).filter(x=>x[1] === 0).map(x=>x[0]);
+  if(present.length > 0){
+    if(missing.length === 0){
+      p.push(`四元素齐了（火 ${els.火}、水 ${els.水}、风 ${els.风}、土 ${els.土}），这是比较少见的完整局面：情绪、行动、思考、现实条件都在场。接下来比的是配比，而不是补缺。`);
+    } else {
+      p.push(`四个元素里缺了 <b>${missing.slice(0,2).join('、')}</b>。${MISSING_EL[missing[0]]}`);
+    }
+  }
+
+  /* 4. 数字与人物 */
+  const nums = {}; let courts = 0;
+  items.forEach(x=>{
+    const c = x.card; if(isMajor(c)) return;
+    if(COURT_MEANING[c.num]){ courts++; return; }
+    const n = c.num === 'A' ? 1 : Number(c.num);
+    nums[n] = (nums[n] || 0) + 1;
+  });
+  const rep = Object.entries(nums).filter(x=>x[1] >= 2).sort((a,b)=>b[1]-a[1])[0];
+  if(rep){
+    const nm = NUM_MEANING[rep[0]];
+    p.push(`数字 <b>${rep[0]}</b> 在这组牌里出现了 ${rep[1]} 次。重复的数字在塔罗里是很直接的信号——它代表${nm.t}：${nm.d}换句话说，这件事的节奏被"${rep[0]}"这个阶段定住了。`);
+  }
+  if(courts >= 2){
+    p.push(`宫廷牌有 ${courts} 张，说明"人"的因素很重：不只是事情本身，还有谁在做、谁在看、谁愿不愿意配合。这也是为什么你现在会觉得进展不完全由自己决定。`);
+  }
+
+  /* 5. 逆位 */
+  if(revs.length === 0){
+    p.push(`值得注意的是，${total} 张牌全是正位，牌面的力量是顺畅向前的。阻力更多来自外部节奏而不是你内心的拉扯——这通常意味着：可以做，只是要按步骤来。`);
+  } else if(revs.length / total >= 0.5){
+    p.push(`逆位有 ${revs.length} 张，占比过半。这不是坏消息：它在说真正卡住你的更多是内部的东西——拖延、顾虑、还没说出口的话、不愿承认的期待。把牌倒过来看，问题也就跟着翻过来了。`);
+  } else {
+    p.push(`逆位 ${revs.length} 张，属于局部阻塞：某些环节需要放慢、返工，或者换一种方式再试一次。整体方向没坏，只是有几处需要拧紧。`);
+  }
+
+  /* 6. 结构走势 */
+  if(total >= 5){
+    const h = Math.floor(total / 2);
+    const upA = items.slice(0,h).filter(x=>!x.rev).length;
+    const upB = items.slice(h).filter(x=>!x.rev).length;
+    if(upB > upA){
+      p.push(`从结构上看，前 ${h} 张里正位 ${upA} 张，后半段正位 ${upB} 张——<b>越往后越顺</b>。前期的阻力正在被消化，这是个可以期待的走势。`);
+    } else if(upB < upA){
+      p.push(`从结构上看，前 ${h} 张里正位 ${upA} 张，后半段只有 ${upB} 张正位——<b>越往后越需要留意</b>。如果现在一切看起来都顺利，反而要提前为后面的波折留出余地。`);
+    } else {
+      p.push(`前后两段的节奏基本持平，说明这件事不会突然反转，它会沿着现在的状态继续一段——所以现在调整，还来得及。`);
+    }
+  }
+
+  /* 7. 时间线 */
+  const findPos = names => items.find(x=>names.includes(x.pos.t));
+  const pPast = findPos(['过去']), pNow = findPos(['现在','现状']), pFut = findPos(['未来','近未来','结论','走向','结果']);
+  if(pPast && pNow){
+    let line = `把时间线连起来看：`;
+    if(pPast.rev && !pNow.rev) line += `旧的那一页已经翻过去了（过去逆位），你此刻站在相对清爽的位置上，不必再把旧账算在新的人身上。`;
+    else if(!pPast.rev && pNow.rev) line += `过去那套做法曾经是有效的（过去正位），但放到现在开始失灵（现在逆位）——问题不在于你做错了，而在于环境变了。`;
+    else if(pPast.rev && pNow.rev) line += `过去和现在都卡着，说明这是同一个模式在重复，不是新的意外。要动的不是"这件事"，而是你处理它的方式。`;
+    else line += `从过去到现在是一条顺的线，底子是好的，接下来的关键是别在最后一步松手。`;
+    if(pFut) line += pFut.rev ? `至于「${pFut.pos.t}」，它是逆位：变化不会自动发生，还得你推一把。` : `至于「${pFut.pos.t}」，它是正位：顺着现在这个方向走，事情会自己往前长。`;
+    p.push(line);
+  }
+
+  /* 8. 关键牌 */
+  const key = majorList.sort((a,b)=>b.card.arc - a.card.arc)[0];
+  if(key && total >= 5){
+    p.push(`这组牌里分量最重的是 <b>${key.card.n}</b>（${key.rev?'逆位':'正位'}，落在「${key.pos.t}」）：「${key.card.kw[0]}」这个主题，是整件事的轴。把它单独拎出来想一想，比逐张纠结更有用。`);
+  }
+
+  /* 走向 */
+  p.push(`最后落在「${last.pos.t}」位置上的是 <b>${last.card.n}${last.rev?'（逆位）':'（正位）'}</b>：${firstSentence(last.core)}`);
+
+  /* 行动建议：今天 / 这周 / 这个月 */
+  const firstRev = revs[0];
+  const advice = [
+    `今天：${first.adv}不用做完，先让这件事动起来。`,
+    firstRev
+      ? `这周：把逆位的「${firstRev.card.n}」当成待办——${firstRev.adv}挑一个具体的时段做掉，别等状态变好才开始。`
+      : `这周：正位偏多，说明时机合适。把这组牌里最重要的一次对话或决定，直接排进日程，别再"再想想"。`,
+    `这个月：一个月后回来看「${last.card.n}」——${firstSentence(last.core)}如果它已经应验，说明方向对了；如果一点没动，就该换方式，而不是更用力。`
+  ];
+
+  const close = `${TOPIC_CLOSE[rd.topic] || TOPIC_CLOSE.general}<br/>这组牌里最先要面对的是「<b>${first.card.n}</b>」，它说的不是会发生什么，而是你此刻该往哪里看。`;
+
+  return `<h3>综合解读</h3>
+    ${p.map(x=>`<p>${x}</p>`).join('')}
+    <h3 style="margin-top:26px">接下来可以做的三件事</h3>
+    <ul class="advice">${advice.map(a=>`<li>${a}</li>`).join('')}</ul>
+    <p class="closing">${close}</p>
+    <p class="foot">读法说明：逆位不取"反义"，通常按「内化、延迟、过量、未完成」四个方向理解；结局位是当前条件的延伸，不是判决。</p>`;
+}
+
+function renderReading(rd){
+  window.__currentReading = rd;
+  const s = SPREADS[rd.spread];
+  document.getElementById('readMeta').textContent = `${s.name} · ${s.n} 张 · ${topicText(rd.topic)}`;
+  document.getElementById('readQuestion').textContent = rd.q;
+  const sub = document.getElementById('readSub');
+  if(sub) sub.textContent = `${s.desc}　·　共 ${s.n} 张`;
+  const ups = rd.items.filter(x=>!x.rev).length;
+  document.getElementById('readTags').innerHTML = [
+    topicText(rd.topic),
+    `正位 ${ups}`,
+    `逆位 ${rd.items.length - ups}`,
+    dateStr(rd.ts)
+  ].map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+
+  document.getElementById('readingCards').innerHTML = rd.items.map((it,i)=>`
+    <article class="rcard">
+      <div class="mini-face">${faceInner(it.card, it.rev)}</div>
+      <div class="rtext">
+        <p class="rpos">第 ${i+1} 张 · ${it.pos.t}</p>
+        <div class="rhead">
+          <h3>${esc(it.card.n)}</h3>
+          <span class="badge ${it.rev?'rev':'up'}">${it.rev?'逆位':'正位'}</span>
+        </div>
+        <p class="kws">${esc(it.card.e)}　|　${it.card.kw.join(' · ')}</p>
+        <p class="rv">${esc(it.core)}</p>
+        ${CARD_IMG[it.card.n] ? `<p class="note-line"><b>画面</b>${esc(CARD_IMG[it.card.n])}</p>` : ''}
+        <p class="note-line"><b>牌理</b>${it.logic}</p>
+        <p class="note-line"><b>位置</b>${it.note}</p>
+        <p class="rq"><b>对你的问题</b>　${esc(it.line)}<br/><span class="sub">${esc(it.pos.ask)}</span></p>
+        ${it.inter ? `<p class="note-line"><b>呼应</b>${it.inter}</p>` : ''}
+        <p class="adv-line"><b>具体做法</b>${esc(it.adv)}</p>
+      </div>
+    </article>`).join('');
+
+  document.getElementById('synthesis').innerHTML = buildSynth(rd);
+}
+
+/* ===================== 记录 ===================== */
+const HK = 'xingxi.tarot.history.v1';
+function loadHistory(){ try{ return JSON.parse(localStorage.getItem(HK)) || []; }catch(e){ return []; } }
+function saveHistory(list){ try{ localStorage.setItem(HK, JSON.stringify(list.slice(0,30))); }catch(e){} }
+
+function pushHistory(rd){
+  const list = loadHistory();
+  if(!list.some(x=>x.ts===rd.ts)){
+    list.unshift({ ts:rd.ts, q:rd.q, spread:rd.spread, topic:rd.topic, picks:rd.picks });
+    saveHistory(list);
+  }
+}
+
+function renderHistory(){
+  const list = loadHistory();
+  const box = document.getElementById('hlist');
+  if(!list.length){
+    box.innerHTML = `<div class="empty">还没有占卜记录。<br/>去抽第一组牌吧。</div>`;
+    return;
+  }
+  box.innerHTML = list.map((h,idx)=>`
+    <button class="hitem" data-i="${idx}">
+      <p class="hq">${esc(h.q)}</p>
+      <p class="hm">${esc(dateStr(h.ts))}　·　${esc(SPREADS[h.spread]?SPREADS[h.spread].name:'—')}　·　${esc(topicText(h.topic))}</p>
+    </button>`).join('');
+  box.onclick = e => {
+    const b = e.target.closest('.hitem'); if(!b) return;
+    const h = loadHistory()[+b.dataset.i]; if(!h) return;
+    const rd = makeReading(h.spread, h.topic, h.q, h.picks);
+    rd.ts = h.ts;
+    renderReading(rd);
+    showView('reading');
+    closeDrawer();
+  };
+}
+
+/* ===================== 视图切换 ===================== */
+function showView(name){
+  ['home','draw','reading'].forEach(v=>{
+    document.getElementById('view-'+v).hidden = (v !== name);
+  });
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ===================== 复制 ===================== */
+function readingToText(rd){
+  const s = SPREADS[rd.spread];
+  const lines = [];
+  lines.push(`【${s.name} · ${topicText(rd.topic)}】`);
+  lines.push(`问题：${rd.q}`);
+  lines.push(`时间：${dateStr(rd.ts)}`);
+  lines.push('');
+  rd.items.forEach((it,i)=>{
+    lines.push(`${i+1}. ${it.pos.t} — ${it.card.n}（${it.rev?'逆位':'正位'}）`);
+    lines.push(`   关键词：${it.card.kw.join('、')}`);
+    lines.push(`   牌义：${it.core}`);
+    lines.push(`   对你的问题：${it.line}`);
+    lines.push('');
+  });
+  const synth = document.getElementById('synthesis').innerText.trim();
+  if(synth) lines.push(synth);
+  lines.push('');
+  lines.push('—— 星隙塔罗 · 仅供娱乐与自我觉察');
+  return lines.join('\n');
+}
+
+/* ===================== 星空 ===================== */
+function initSky(){
+  const cv = document.getElementById('sky');
+  const ctx = cv.getContext('2d');
+  let stars = [], w = 0, h = 0, t = 0, meteor = null;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    w = cv.width = Math.floor(innerWidth * DPR);
+    h = cv.height = Math.floor(innerHeight * DPR);
+    cv.style.width = innerWidth + 'px';
+    cv.style.height = innerHeight + 'px';
+    const count = Math.min(220, Math.floor(innerWidth * innerHeight / 9000));
+    stars = Array.from({ length:count }, ()=>({
+      x: Math.random()*w, y: Math.random()*h,
+      r: (Math.random()*1.15 + .25) * DPR,
+      a: Math.random()*.6 + .18,
+      s: Math.random()*.0016 + .0004,
+      p: Math.random()*Math.PI*2
+    }));
+  }
+
+  function frame(){
+    t += 1;
+    ctx.clearRect(0,0,w,h);
+    for(const st of stars){
+      const alpha = st.a * (0.62 + 0.38 * Math.sin(t*st.s*1000 + st.p));
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(244,228,193,${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+    if(!meteor && Math.random() < 0.0022){
+      meteor = { x: Math.random()*w*.8, y: Math.random()*h*.4, life: 0 };
+    }
+    if(meteor){
+      meteor.life++;
+      const x = meteor.x + meteor.life*7*DPR, y = meteor.y + meteor.life*3.4*DPR;
+      const g = ctx.createLinearGradient(x, y, x-70*DPR, y-34*DPR);
+      g.addColorStop(0, 'rgba(255,246,220,.85)');
+      g.addColorStop(1, 'rgba(255,246,220,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4*DPR;
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-70*DPR, y-34*DPR); ctx.stroke();
+      if(meteor.life > 22) meteor = null;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
+  else {
+    for(const st of stars){ ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,Math.PI*2); ctx.fillStyle='rgba(244,228,193,.5)'; ctx.fill(); }
+  }
+}
+
+/* ===================== 绑定 ===================== */
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('on');
+  document.getElementById('mask').classList.remove('on');
+}
+
+document.getElementById('btnRead').onclick = () => {
+  const rd = makeReading(state.spread, state.topic, state.question, state.picks);
+  renderReading(rd);
+  pushHistory(rd);
+  showView('reading');
+};
+
+document.getElementById('btnRedraw').onclick = startDraw;
+document.getElementById('btnAgain').onclick = () => { showView('home'); };
+document.getElementById('btnHome').onclick = () => { showView('home'); };
+
+document.getElementById('btnCopy').onclick = async () => {
+  const btn = document.getElementById('btnCopy');
+  const text = readingToText(window.__currentReading || makeReading(state.spread, state.topic, state.question, state.picks));
+  try{
+    await navigator.clipboard.writeText(text);
+    btn.textContent = '已复制';
+    setTimeout(()=>{ btn.textContent = '复制解读'; }, 1800);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); btn.textContent = '已复制'; }catch(_){ btn.textContent = '复制失败'; }
+    document.body.removeChild(ta);
+    setTimeout(()=>{ btn.textContent = '复制解读'; }, 1800);
+  }
+};
+
+document.getElementById('btnHistory').onclick = () => {
+  renderHistory();
+  document.getElementById('drawer').classList.add('on');
+  document.getElementById('mask').classList.add('on');
+};
+document.getElementById('btnCloseDrawer').onclick = closeDrawer;
+document.getElementById('mask').onclick = closeDrawer;
+addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+
+initSky();
+initHome();
+
+</script>
+</body>
+</html>
