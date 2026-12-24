@@ -236,6 +236,8 @@ textarea#question::placeholder{color:#6f6683}
 .icon-btn:hover{color:var(--gold-2);border-color:var(--line)}
 
 footer{text-align:center;padding:10px 0 42px;font-size:11px;color:#5d5473;letter-spacing:.08em;line-height:1.9}
+footer a{color:#7c7099;text-decoration:none;border-bottom:1px solid rgba(217,183,121,.28);padding-bottom:1px;transition:.25s}
+footer a:hover{color:var(--gold-2);border-bottom-color:rgba(217,183,121,.75)}
 
 @media(max-width:720px){
   .deal{gap:10px;max-width:100%}
@@ -250,6 +252,35 @@ footer{text-align:center;padding:10px 0 42px;font-size:11px;color:#5d5473;letter
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ===== 赞赏 ===== */
+.top-actions{display:flex;align-items:center;gap:8px}
+.tipmask{position:fixed;inset:0;background:rgba(4,3,8,.78);backdrop-filter:blur(4px);z-index:70;opacity:0;pointer-events:none;transition:.28s}
+.tipmask.on{opacity:1;pointer-events:auto}
+.tipcard{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);z-index:71;width:min(420px,90vw);
+  background:linear-gradient(180deg,#150e28,#0a0714);border:1px solid var(--line);border-radius:22px;
+  padding:26px 24px 20px;opacity:0;pointer-events:none;transition:.3s cubic-bezier(.3,.9,.3,1);text-align:center;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.tipcard.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.tipcard .eyebrow{margin:0 0 6px}
+.tipcard h3{font-family:var(--serif);font-size:21px;color:var(--gold-2);letter-spacing:.1em;margin:0 0 12px}
+.tip-note{font-size:13px;color:#b9aecb;line-height:1.95;margin:0 0 18px}
+.tip-note span{display:inline-block;color:#7e7395;font-size:12px;margin-top:4px}
+.tip-close{position:absolute;top:10px;right:12px;background:none;border:0;color:#8d81a6;font-size:16px;cursor:pointer;padding:8px;line-height:1}
+.tip-close:hover{color:var(--gold)}
+.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qr-slot{margin:0;border:1px solid var(--line-soft);border-radius:14px;padding:10px;background:rgba(255,255,255,.03)}
+.qr-slot img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:8px;background:#fff;display:block}
+.qr-slot figcaption{font-size:11.5px;color:#8d81a6;margin-top:8px;letter-spacing:.14em}
+.qr-slot.empty img{display:none}
+.qr-slot.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:154px;border-style:dashed}
+.qr-slot.empty::before{content:'待配置';font-size:12px;color:#6d6483;letter-spacing:.1em}
+.tip-foot{font-size:11.5px;color:#6d6483;margin:16px 0 0;line-height:1.8}
+@media(max-width:720px){
+  .top-actions .ghost{padding:7px 12px;font-size:12px;letter-spacing:.04em}
+  .tipcard{padding:24px 18px 16px;width:min(360px,92vw)}
+  .qr-slot.empty{min-height:130px}
 }
 </style>
 </head>
@@ -287,7 +318,10 @@ footer{text-align:center;padding:10px 0 42px;font-size:11px;color:#5d5473;letter
 
 <header class="topbar">
   <div class="brand"><svg><use href="#ico-star"/></svg><span>星隙塔罗</span></div>
-  <button class="ghost" id="btnHistory">占卜记录</button>
+  <div class="top-actions">
+    <button class="ghost" id="btnTip">☕ 请我喝奶茶</button>
+    <button class="ghost" id="btnHistory">占卜记录</button>
+  </div>
 </header>
 
 <main class="wrap">
@@ -350,7 +384,7 @@ footer{text-align:center;padding:10px 0 42px;font-size:11px;color:#5d5473;letter
   </section>
 </main>
 
-<footer>星隙塔罗 · Stellar Tarot　|　仅供娱乐与自我觉察</footer>
+<footer>星隙塔罗 · Stellar Tarot　|　仅供娱乐与自我觉察　|　<a href="https://github.com/JohnTsang848/stellar-tarot" target="_blank" rel="noopener">© 2026 JohnTsang848</a></footer>
 
 <div class="drawer-mask" id="mask"></div>
 <aside class="drawer" id="drawer" aria-label="占卜记录">
@@ -360,6 +394,26 @@ footer{text-align:center;padding:10px 0 42px;font-size:11px;color:#5d5473;letter
   </div>
   <div class="hlist" id="hlist"></div>
 </aside>
+
+<div class="tipmask" id="tipMask"></div>
+<section class="tipcard" id="tipCard" role="dialog" aria-modal="true" aria-label="赞赏支持">
+  <button class="tip-close" id="btnTipClose" aria-label="关闭">✕</button>
+  <p class="eyebrow">Support</p>
+  <h3>请开发者喝杯奶茶</h3>
+  <p class="tip-note">星隙塔罗一直是免费打开的。如果它帮你想清了一件事，可以买杯奶茶，让我有底气继续写下去。<br/>
+    <span>金额随意，纯属心意，不换取任何功能或承诺。</span></p>
+  <div class="qr-grid">
+    <figure class="qr-slot" id="qrWx">
+      <img src="assets/qr-wechat.png" alt="微信赞赏码" onerror="this.closest('.qr-slot').classList.add('empty')"/>
+      <figcaption>微信</figcaption>
+    </figure>
+    <figure class="qr-slot" id="qrAli">
+      <img src="assets/qr-alipay.png" alt="支付宝赞赏码" onerror="this.closest('.qr-slot').classList.add('empty')"/>
+      <figcaption>支付宝</figcaption>
+    </figure>
+  </div>
+  <p class="tip-foot">长按或截图后扫码 · 谢谢你愿意为它停一下</p>
+</section>
 
 <script>
 /* ===================== 牌库：78 张韦特塔罗 ===================== */
@@ -1526,6 +1580,16 @@ document.getElementById('btnHistory').onclick = () => {
 document.getElementById('btnCloseDrawer').onclick = closeDrawer;
 document.getElementById('mask').onclick = closeDrawer;
 addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+
+/* ===================== 赞赏 ===================== */
+const tipCard = document.getElementById('tipCard');
+const tipMask = document.getElementById('tipMask');
+function openTip(){ tipCard.classList.add('on'); tipMask.classList.add('on'); }
+function closeTip(){ tipCard.classList.remove('on'); tipMask.classList.remove('on'); }
+document.getElementById('btnTip').onclick = openTip;
+document.getElementById('btnTipClose').onclick = closeTip;
+tipMask.onclick = closeTip;
+addEventListener('keydown', e => { if(e.key === 'Escape') closeTip(); });
 
 initSky();
 initHome();
