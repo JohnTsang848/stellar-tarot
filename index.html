@@ -52,6 +52,14 @@ body::before{
 }
 .ghost:hover{background:rgba(217,183,121,.1);border-color:rgba(217,183,121,.5)}
 .ghost:disabled{opacity:.4;cursor:not-allowed}
+/* 窄屏顶栏：品牌保持一行，按钮换到第二行均分，避免字被挤成两行 */
+@media(max-width:430px){
+  .topbar{flex-wrap:wrap;gap:10px 12px;padding:12px 16px}
+  .brand{white-space:nowrap;font-size:14px;letter-spacing:.16em}
+  .top-actions{width:100%;justify-content:space-between;gap:8px}
+  .top-actions .ghost{flex:1 1 0;padding:8px 4px;font-size:12px;letter-spacing:.02em;white-space:nowrap;text-align:center}
+}
+
 
 /* ===== 通用 ===== */
 .view{padding:44px 0 80px;animation:fadeUp .6s ease both}
@@ -164,9 +172,16 @@ textarea#question::placeholder{color:#6f6683}
   box-shadow:inset 0 0 0 3px rgba(8,6,15,.5),inset 0 0 0 4px rgba(217,183,121,.3);
 }
 .face.front .fv,
-.mini-face .fv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:9% 8%;transition:transform .5s}
+.mini-face .fv{position:absolute;inset:0;display:block;padding:0;overflow:hidden;
+  border-radius:inherit;transition:transform .5s;container-type:size}
 .fv.rev{transform:rotate(180deg)}
+.cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#070a18}
+.fv .plate{position:absolute;left:0;right:0;bottom:0;padding:22cqw 5% 5.5%;text-align:center;
+  background:linear-gradient(to top,rgba(5,7,17,.94) 0%,rgba(5,7,17,.72) 42%,rgba(5,7,17,0) 100%)}
+.fv .plate .cname{display:block;font-family:var(--serif);font-size:clamp(9px,7.4cqw,15px);
+  letter-spacing:.1em;color:#f6e9c9;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.fv .plate .num{display:block;font-family:var(--serif);font-size:clamp(7px,4.4cqw,10px);
+  letter-spacing:.2em;color:rgba(217,183,121,.85);margin-bottom:1px;line-height:1.2}
 .num{font-family:var(--serif);font-size:clamp(10px,1.15vw,15px);letter-spacing:.2em;color:rgba(240,222,186,.75);line-height:1.2}
 .glyph{width:52%;height:52%;flex:0 0 auto;color:var(--gold-2);filter:drop-shadow(0 0 10px rgba(217,183,121,.35))}
 .cname{font-family:var(--serif);font-size:clamp(10px,1.1vw,14px);letter-spacing:.08em;color:#f0e4cb;text-align:center;line-height:1.3}
@@ -225,6 +240,11 @@ textarea#question::placeholder{color:#6f6683}
 .drawer.on{transform:none}
 .drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .drawer-top h3{letter-spacing:.14em;font-size:16px;color:var(--gold-2)}
+.hacts{display:flex;align-items:center;gap:8px}
+.btn-clear{font:inherit;font-size:12px;letter-spacing:.08em;color:#9c8fb8;background:none;border:1px solid var(--line-soft);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.2s}
+.btn-clear:hover{color:var(--gold-2);border-color:rgba(214,178,106,.6)}
+.btn-clear.armed{color:#ff9d9d;border-color:rgba(180,80,80,.7);background:rgba(140,50,50,.16)}
+.btn-clear[hidden]{display:none}
 .hlist{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;padding-right:4px}
 .hitem{text-align:left;border:1px solid var(--line-soft);border-radius:13px;padding:13px 14px;background:rgba(255,255,255,.02);
   cursor:pointer;color:inherit;font-family:var(--sans);transition:.22s}
@@ -236,6 +256,17 @@ textarea#question::placeholder{color:#6f6683}
 .icon-btn:hover{color:var(--gold-2);border-color:var(--line)}
 
 footer{text-align:center;padding:10px 0 42px;font-size:11px;color:#5d5473;letter-spacing:.08em;line-height:1.9}
+footer .fbrand{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 10px;padding:0 16px}
+footer .fsep{color:rgba(217,183,121,.3)}
+footer .fcopy{margin-top:5px;font-size:11px;letter-spacing:.06em;color:#544b69;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 8px}
+footer .fdot{color:rgba(217,183,121,.28);line-height:1}
+footer .fver{color:#6b6087;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+/* 窄屏：品牌与免责各占一行，横线隐去，版权与版本号必要时也换行居中 */
+@media(max-width:430px){
+  footer .fbrand{flex-direction:column;align-items:center;gap:2px}
+  footer .fsep{display:none}
+  footer .fcopy{margin-top:8px;gap:0 6px}
+}
 footer a{color:#7c7099;text-decoration:none;border-bottom:1px solid rgba(217,183,121,.28);padding-bottom:1px;transition:.25s}
 footer a:hover{color:var(--gold-2);border-bottom-color:rgba(217,183,121,.75)}
 
@@ -282,6 +313,76 @@ footer a:hover{color:var(--gold-2);border-bottom-color:rgba(217,183,121,.75)}
   .tipcard{padding:24px 18px 16px;width:min(360px,92vw)}
   .qr-slot.empty{min-height:130px}
 }
+
+/* ===== 牌组 Atlas ===== */
+.atlas-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip.on{color:var(--gold-2);border-color:rgba(217,183,121,.5);background:rgba(217,183,121,.09)}
+.atlas-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.atlas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.acell{padding:0;border:0;background:none;cursor:pointer;text-align:center;transition:transform .22s}
+.acell:hover{transform:translateY(-3px)}
+.acell .mini-face{aspect-ratio:3/5.2;border-radius:8px;border-color:rgba(217,183,121,.3);
+  box-shadow:inset 0 0 0 2px rgba(8,6,15,.5),inset 0 0 0 3px rgba(217,183,121,.14)}
+.acell:hover .mini-face{border-color:rgba(217,183,121,.62)}
+.acell .plate,.cdetail .cface .plate{display:none}
+.acell .aname{display:block;margin-top:6px;font-size:11.5px;color:#b3a6c9;letter-spacing:.06em}
+.acell:hover .aname{color:var(--gold-2)}
+/* ===== 单牌介绍 ===== */
+.cdetail{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:start}
+@media(max-width:760px){.cdetail{grid-template-columns:1fr;gap:22px;max-width:440px;margin:0 auto}
+  .cdetail .cface{max-width:min(70vw,290px);margin:0 auto}}
+.cdetail .cface{position:relative;aspect-ratio:3/5.2;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(217,183,121,.5);box-shadow:0 24px 60px -40px #000}
+.cdetail .cside h2{font-family:var(--serif);font-size:26px;color:var(--gold-2);letter-spacing:.1em;margin:0 0 6px}
+.cdetail .cmeta{font-size:12px;color:var(--dim);letter-spacing:.14em;margin:0 0 16px}
+.cdetail .kws{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.cdetail .kws span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:#c8bcdd;letter-spacing:.08em}
+.cdetail .blk{margin-bottom:15px}
+.cdetail .blk b{display:block;font-size:10.5px;letter-spacing:.26em;color:var(--gold);margin-bottom:6px;font-weight:400;text-transform:uppercase}
+.cdetail .blk p{font-size:14px;line-height:1.9;color:#d5cbe2;margin:0}
+.cdetail .savebar{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+/* ===== 额度 / 授权 ===== */
+.lock{margin-top:34px;padding:clamp(22px,3.2vw,34px);border-radius:20px;border:1px solid rgba(217,183,121,.32);
+  background:linear-gradient(165deg,rgba(56,34,30,.4),rgba(10,8,18,.8));box-shadow:0 26px 70px -46px #000;text-align:center}
+.lock .lstar{font-size:14px;color:var(--gold);letter-spacing:.6em;margin-bottom:12px;opacity:.8}
+.lock h3{font-family:var(--serif);font-size:20px;letter-spacing:.08em;color:var(--gold-2);margin:0 0 10px}
+.lock .lsub{font-size:13px;color:var(--dim);line-height:1.9;margin:0 auto 22px;max-width:540px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto 22px;text-align:left}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line-soft);border-radius:14px;padding:16px 16px 14px;background:rgba(255,255,255,.02)}
+.plan.hot{border-color:rgba(217,183,121,.48);background:linear-gradient(165deg,rgba(217,183,121,.1),rgba(217,183,121,.02))}
+.plan .pn{font-size:11px;letter-spacing:.22em;color:var(--gold);margin:0 0 10px;text-transform:uppercase}
+.plan ul{list-style:none;padding:0;margin:0}
+.plan li{font-size:13px;color:#c9bfdb;line-height:1.95;padding-left:15px;position:relative}
+.plan li::before{content:'·';position:absolute;left:2px;color:var(--gold);font-weight:700}
+.plan li.no{color:#6a6180}
+.plan li.no::before{content:'×'}
+.lock .lacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lock .lacts .cta{flex:0 0 auto;padding-left:34px;padding-right:34px}
+.modal-mask{position:fixed;inset:0;background:rgba(4,3,8,.82);backdrop-filter:blur(5px);z-index:80;
+  display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.25s}
+.modal-mask.on{opacity:1;pointer-events:auto}
+.modal{width:min(460px,100%);border:1px solid rgba(217,183,121,.32);border-radius:18px;
+  background:linear-gradient(170deg,#160f29,#0a0714);padding:26px 24px 22px;box-shadow:0 40px 90px -40px #000;position:relative}
+.modal h3{font-family:var(--serif);font-size:19px;color:var(--gold-2);letter-spacing:.12em;margin:0 0 8px;padding-right:30px}
+.modal p.mdesc{font-size:12.5px;color:var(--dim);line-height:1.85;margin:0 0 16px}
+.modal input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line-soft);
+  background:rgba(6,4,12,.72);color:var(--ink);letter-spacing:.16em;font-size:15px;text-transform:uppercase;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.modal input:focus{outline:none;border-color:rgba(217,183,121,.55)}
+.modal .mrow{display:flex;gap:10px;margin-top:12px}
+.modal .mrow .cta{flex:1;margin:0}
+.modal .mmsg{font-size:12.5px;color:#ff9d9d;margin:10px 0 0;min-height:18px;line-height:1.65}
+.modal .mmsg.ok{color:#8fd3a8}
+.modal .mclose{position:absolute;top:12px;right:12px}
+.lock .lfoot{font-size:12px;color:#7d7396;margin:18px 0 0;line-height:1.8}
+#toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,14px);z-index:120;
+  padding:11px 20px;border-radius:999px;background:rgba(18,12,30,.96);border:1px solid rgba(217,183,121,.4);
+  color:var(--gold-2);font-size:13px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.28s;
+  box-shadow:0 18px 40px -20px #000;max-width:80vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
 </style>
 </head>
 <body>
@@ -320,6 +421,7 @@ footer a:hover{color:var(--gold-2);border-bottom-color:rgba(217,183,121,.75)}
   <div class="brand"><svg><use href="#ico-star"/></svg><span>星隙塔罗</span></div>
   <div class="top-actions">
     <button class="ghost" id="btnTip">☕ 请我喝奶茶</button>
+    <button class="ghost" id="btnAtlas">塔罗牌组</button>
     <button class="ghost" id="btnHistory">占卜记录</button>
   </div>
 </header>
@@ -348,6 +450,7 @@ footer a:hover{color:var(--gold-2);border-bottom-color:rgba(217,183,121,.75)}
 
       <button class="cta" id="btnStart">洗牌 · 抽取牌面</button>
       <p class="note">78 张韦特塔罗 · 9 种牌阵 · 正逆位随机 · 逐张深度解读，仅供自我觉察，不替代医疗、法律与投资等专业意见</p>
+      <p class="note lic-row" id="licRow"></p>
     </div>
   </section>
 
@@ -382,15 +485,53 @@ footer a:hover{color:var(--gold-2);border-bottom-color:rgba(217,183,121,.75)}
     </div>
     <p class="note">牌面是一种提问方式。真正的答案，仍然由你在生活里写。</p>
   </section>
+
+  <!-- ===== 视图：牌组 ===== -->
+  <section id="view-atlas" class="view" hidden>
+    <div class="draw-head">
+      <p class="eyebrow">Tarot Atlas · 78 Cards</p>
+      <h2>塔罗牌组</h2>
+      <p class="hint">78 张牌全部铺开 · 点任意一张，看它的画面与牌义</p>
+    </div>
+    <div class="atlas-filter" id="atlasFilter"></div>
+    <div class="atlas-grid" id="atlasGrid"></div>
+    <div class="actions"><button class="ghost" id="btnAtlasHome">回到首页</button></div>
+  </section>
+
+  <!-- ===== 视图：单牌介绍 ===== -->
+  <section id="view-card" class="view" hidden>
+    <div class="actions" style="margin:0 0 18px;justify-content:flex-start">
+      <button class="ghost" id="btnCardBack">← 返回牌组</button>
+    </div>
+    <div id="cardDetail"></div>
+  </section>
 </main>
 
-<footer>星隙塔罗 · Stellar Tarot　|　仅供娱乐与自我觉察　|　<a href="https://github.com/JohnTsang848/stellar-tarot" target="_blank" rel="noopener">© 2026 JohnTsang848</a></footer>
+
+<div class="modal-mask" id="licMask">
+  <div class="modal">
+    <button class="icon-btn mclose" id="btnLicClose" aria-label="关闭">✕</button>
+    <h3>输入授权码</h3>
+    <p class="mdesc">一个授权码为一台设备解锁，长期有效、离线可用。授权码由开发者单独发给你，8 位字母数字，带不带横线都能识别。</p>
+    <input id="licInput" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" autocapitalize="characters"/>
+    <div class="mrow"><button class="cta" id="btnLicOk">解锁</button></div>
+    <p class="mmsg" id="licMsg"></p>
+  </div>
+</div>
+
+<footer>
+  <p class="fbrand"><span>星隙塔罗 · Stellar Tarot</span><span class="fsep">|</span><span class="ftag">仅供娱乐与自我觉察</span></p>
+  <p class="fcopy"><a href="https://github.com/JohnTsang848/stellar-tarot" target="_blank" rel="noopener">© 2026 JohnTsang848</a><span class="fdot">·</span><span class="fver">v1.1.6</span></p>
+</footer>
 
 <div class="drawer-mask" id="mask"></div>
 <aside class="drawer" id="drawer" aria-label="占卜记录">
   <div class="drawer-top">
     <h3>占卜记录</h3>
-    <button class="icon-btn" id="btnCloseDrawer" aria-label="关闭">✕</button>
+    <div class="hacts">
+      <button class="btn-clear" id="btnClearHist" hidden>清空</button>
+      <button class="icon-btn" id="btnCloseDrawer" aria-label="关闭">✕</button>
+    </div>
   </div>
   <div class="hlist" id="hlist"></div>
 </aside>
@@ -400,7 +541,7 @@ footer a:hover{color:var(--gold-2);border-bottom-color:rgba(217,183,121,.75)}
   <button class="tip-close" id="btnTipClose" aria-label="关闭">✕</button>
   <p class="eyebrow">Support</p>
   <h3>请开发者喝杯奶茶</h3>
-  <p class="tip-note">星隙塔罗一直是免费打开的。如果它帮你想清了一件事，可以给我买杯奶茶，让我有底气继续写下去。<br/>
+  <p class="tip-note">星隙塔罗一直是免费打开的。如果它帮你想清了一件事，可以买杯奶茶，让我有底气继续写下去。<br/>
     <span>金额随意，纯属心意，不换取任何功能或承诺。</span></p>
   <div class="qr-grid">
     <figure class="qr-slot" id="qrWx">
@@ -1014,11 +1155,18 @@ function dateStr(ts){
 }
 function firstSentence(t){ return String(t).split('。')[0] + '。'; }
 
+const NUM_SLUG = {'A':'01','2':'02','3':'03','4':'04','5':'05','6':'06','7':'07','8':'08','9':'09','10':'10',
+  '侍从':'page','骑士':'knight','王后':'queen','国王':'king'};
+function cardSlug(c){
+  if(isMajor(c)) return 'major-' + String(c.arc).padStart(2,'0');
+  return c.suit + '-' + (NUM_SLUG[c.num] || '01');
+}
 function faceInner(c, rev){
+  const slug = cardSlug(c);
+  const num = isMajor(c) ? `<span class="num">${esc(c.num)}</span>` : '';
   return `<div class="fv${rev?' rev':''}">
-    <span class="num">${esc(c.num)}</span>
-    <svg class="glyph"><use href="#ico-${c.ico}"/></svg>
-    <span class="cname">${esc(c.n)}</span>
+    <img class="cimg" src="assets/cards/${slug}.svg" alt="${esc(c.n)}${rev?' 逆位':''}" loading="lazy" decoding="async">
+    <div class="plate">${num}<span class="cname">${esc(c.n)}</span></div>
   </div>`;
 }
 
@@ -1379,7 +1527,8 @@ function buildSynth(rd){
     <p class="foot">读法说明：逆位不取"反义"，通常按「内化、延迟、过量、未完成」四个方向理解；结局位是当前条件的延伸，不是判决。</p>`;
 }
 
-function renderReading(rd){
+function renderReading(rd, locked){
+  window.__locked = !!locked;
   window.__currentReading = rd;
   const s = SPREADS[rd.spread];
   document.getElementById('readMeta').textContent = `${s.name} · ${s.n} 张 · ${topicText(rd.topic)}`;
@@ -1414,7 +1563,7 @@ function renderReading(rd){
       </div>
     </article>`).join('');
 
-  document.getElementById('synthesis').innerHTML = buildSynth(rd);
+  renderSynth(rd, window.__locked);
 }
 
 /* ===================== 记录 ===================== */
@@ -1433,8 +1582,11 @@ function pushHistory(rd){
 function renderHistory(){
   const list = loadHistory();
   const box = document.getElementById('hlist');
+  const clr = document.getElementById('btnClearHist');
+  if(clr){ clr.hidden = !list.length; clr.classList.remove('armed'); clr.textContent = '清空'; }
   if(!list.length){
     box.innerHTML = `<div class="empty">还没有占卜记录。<br/>去抽第一组牌吧。</div>`;
+    box.onclick = null;
     return;
   }
   box.innerHTML = list.map((h,idx)=>`
@@ -1455,7 +1607,7 @@ function renderHistory(){
 
 /* ===================== 视图切换 ===================== */
 function showView(name){
-  ['home','draw','reading'].forEach(v=>{
+  ['home','draw','reading','atlas','card'].forEach(v=>{
     document.getElementById('view-'+v).hidden = (v !== name);
   });
   window.scrollTo({ top:0, behavior:'smooth' });
@@ -1476,7 +1628,8 @@ function readingToText(rd){
     lines.push(`   对你的问题：${it.line}`);
     lines.push('');
   });
-  const synth = document.getElementById('synthesis').innerText.trim();
+  const synth = window.__locked ? '' : document.getElementById('synthesis').innerText.trim();
+  if(window.__locked) lines.push('（综合解读已锁定：今日免费次数已用完）');
   if(synth) lines.push(synth);
   lines.push('');
   lines.push('—— 星隙塔罗 · 仅供娱乐与自我觉察');
@@ -1547,9 +1700,11 @@ function closeDrawer(){
 
 document.getElementById('btnRead').onclick = () => {
   const rd = makeReading(state.spread, state.topic, state.question, state.picks);
-  renderReading(rd);
+  const ok = consumeQuota();
+  renderReading(rd, !ok);
   pushHistory(rd);
   showView('reading');
+  refreshLicUI();
 };
 
 document.getElementById('btnRedraw').onclick = startDraw;
@@ -1577,6 +1732,19 @@ document.getElementById('btnHistory').onclick = () => {
   document.getElementById('drawer').classList.add('on');
   document.getElementById('mask').classList.add('on');
 };
+document.getElementById('btnClearHist').onclick = () => {
+  const btn = document.getElementById('btnClearHist');
+  if(!btn.classList.contains('armed')){
+    btn.classList.add('armed');
+    btn.textContent = '确认清空？';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(()=>{ btn.classList.remove('armed'); btn.textContent = '清空'; }, 4000);
+    return;
+  }
+  clearTimeout(btn._t);
+  try{ localStorage.removeItem(HK); }catch(e){}
+  renderHistory();
+};
 document.getElementById('btnCloseDrawer').onclick = closeDrawer;
 document.getElementById('mask').onclick = closeDrawer;
 addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
@@ -1590,6 +1758,207 @@ document.getElementById('btnTip').onclick = openTip;
 document.getElementById('btnTipClose').onclick = closeTip;
 tipMask.onclick = closeTip;
 addEventListener('keydown', e => { if(e.key === 'Escape') closeTip(); });
+
+
+/* ===================== 授权 · 每日额度 · 牌组 ===================== */
+const PAID_BUILD = false;
+const FREE_PER_DAY = 2;
+const LIC_KEY = 'xingxi.tarot.license.v1';
+const QUOTA_KEY = 'xingxi.tarot.quota.v1';
+const LIC_CODES = new Set([]);
+const LIC_CONTACT = '请联系开发者获取授权码（微信待填）';
+
+function normCode(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function getLic(){ try{ return JSON.parse(localStorage.getItem(LIC_KEY) || 'null'); }catch(e){ return null; } }
+function isPro(){ return !PAID_BUILD || !!getLic(); }
+function todayKey(){ const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function getQuota(){ try{ const q = JSON.parse(localStorage.getItem(QUOTA_KEY) || 'null'); if(q && q.d === todayKey()) return q; }catch(e){} return { d: todayKey(), n: 0 }; }
+function saveQuota(q){ try{ localStorage.setItem(QUOTA_KEY, JSON.stringify(q)); }catch(e){} }
+function quotaLeft(){ return isPro() ? Infinity : Math.max(0, FREE_PER_DAY - getQuota().n); }
+function consumeQuota(){ if(isPro()) return true; const q = getQuota(); if(q.n >= FREE_PER_DAY) return false; q.n++; saveQuota(q); return true; }
+
+let __toastT;
+function toast(msg){
+  let el = document.getElementById('toast');
+  if(!el){ el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(__toastT); __toastT = setTimeout(() => el.classList.remove('on'), 2400);
+}
+
+function refreshLicUI(){
+  const row = document.getElementById('licRow');
+  if(!row) return;
+  if(!PAID_BUILD){ row.hidden = true; return; }
+  row.hidden = false;
+  if(isPro()){
+    row.innerHTML = '解锁版 · 无限次解读 · 可导出牌面原图';
+    row.style.color = '#8fd3a8';
+  }else{
+    row.style.color = '';
+    row.innerHTML = '免费版今日还剩 <b style="color:var(--gold-2)">' + quotaLeft() + '</b> 次完整解读 · 已购买？<a href="javascript:void(0)" id="lnkLic" style="color:var(--gold);border-bottom:1px solid rgba(217,183,121,.4)">输入授权码</a>';
+    const lnk = document.getElementById('lnkLic');
+    if(lnk) lnk.onclick = () => openLic();
+  }
+}
+
+function openLic(reason){
+  const m = document.getElementById('licMask'); if(!m) return;
+  const msg = document.getElementById('licMsg');
+  msg.className = 'mmsg'; msg.textContent = reason || '';
+  m.classList.add('on');
+  setTimeout(() => { const i = document.getElementById('licInput'); if(i) i.focus(); }, 140);
+}
+function closeLic(){ const m = document.getElementById('licMask'); if(m) m.classList.remove('on'); }
+
+function redeemCode(raw){
+  const c = normCode(raw);
+  if(!c) return { ok: false, msg: '请输入授权码' };
+  if(c.length !== 8) return { ok: false, msg: '授权码是 8 位字母数字，请检查是否少输或多输' };
+  if(getLic()) return { ok: true, msg: '这台设备已经解锁过了' };
+  if(!LIC_CODES.has(c)) return { ok: false, msg: '授权码无效，请核对大小写之外的字误（0/O、1/I 这类容易看错）' };
+  try{ localStorage.setItem(LIC_KEY, JSON.stringify({ code: c, ts: Date.now() })); }
+  catch(e){ return { ok: false, msg: '浏览器禁止了本地存储，授权无法保存' }; }
+  refreshLicUI();
+  return { ok: true, msg: '解锁成功，感谢你愿意为它买一杯咖啡。' };
+}
+
+function submitLic(){
+  const msg = document.getElementById('licMsg');
+  const r = redeemCode(document.getElementById('licInput').value);
+  msg.className = 'mmsg' + (r.ok ? ' ok' : '');
+  msg.textContent = r.ok ? r.msg : (r.msg + '　·　' + LIC_CONTACT);
+  if(r.ok){
+    document.getElementById('licInput').value = '';
+    toast('已解锁');
+    setTimeout(() => {
+      closeLic();
+      if(window.__currentReading) renderReading(window.__currentReading, false);
+    }, 700);
+  }
+}
+
+function lockHTML(){
+  return `<div class="lock">
+    <div class="lstar">✦ ✦ ✦</div>
+    <h3>今日免费次数已用完，请购买解锁</h3>
+    <p class="lsub">免费版每天可以完整解读 ${FREE_PER_DAY} 次，今天的额度已经用完了。牌面依然为你看牌，单张牌义也都在——锁住的只是最后那段综合解读。额度在明天零点自动重置。</p>
+    <div class="plans">
+      <div class="plan">
+        <p class="pn">免费版</p>
+        <ul>
+          <li>每天 ${FREE_PER_DAY} 次完整解读</li>
+          <li>9 种牌阵、78 张牌全开放</li>
+          <li>超出次数仍可看牌面与单张牌义</li>
+          <li>占卜记录与塔罗牌组</li>
+          <li class="no">综合解读 · 三件事建议</li>
+          <li class="no">导出牌面原图</li>
+        </ul>
+      </div>
+      <div class="plan hot">
+        <p class="pn">解锁版</p>
+        <ul>
+          <li>无限次解读，不限日期</li>
+          <li>9 种牌阵、78 张牌全开放</li>
+          <li>完整综合解读 + 今天/这周/这个月三件事</li>
+          <li>导出 78 张牌面原图（700×1212）</li>
+          <li>一次解锁，永久有效，离线可用</li>
+        </ul>
+      </div>
+    </div>
+    <div class="lacts">
+      <button class="cta" id="btnLockBuy">购买授权码</button>
+      <button class="ghost" id="btnLockCode">已有授权码</button>
+    </div>
+    <p class="lfoot">${LIC_CONTACT}　·　一个授权码对应一台设备，换机请提前说明</p>
+  </div>`;
+}
+
+function renderSynth(rd, locked){
+  const box = document.getElementById('synthesis');
+  if(!box) return;
+  if(!locked){ box.innerHTML = buildSynth(rd); return; }
+  box.innerHTML = lockHTML();
+  const b1 = document.getElementById('btnLockBuy'), b2 = document.getElementById('btnLockCode');
+  if(b1) b1.onclick = () => openLic('购买：' + LIC_CONTACT);
+  if(b2) b2.onclick = () => openLic();
+}
+
+/* ---------- 牌组 ---------- */
+const SUIT_CN = { wands: '权杖', cups: '圣杯', swords: '宝剑', pentacles: '星币' };
+const ATLAS_F = [['all', '全部 78'], ['major', '大阿卡纳 22'], ['wands', '权杖 14'], ['cups', '圣杯 14'], ['swords', '宝剑 14'], ['pentacles', '星币 14']];
+let atlasK = 'all';
+
+function renderAtlas(){
+  const f = document.getElementById('atlasFilter');
+  if(f) f.innerHTML = ATLAS_F.map(([k, t]) => `<button class="chip${k === atlasK ? ' on' : ''}" data-k="${k}">${t}</button>`).join('');
+  const grid = document.getElementById('atlasGrid');
+  if(!grid) return;
+  const list = CARDS.map((c, i) => ({ c, i })).filter(({ c }) => atlasK === 'all' ? true : (atlasK === 'major' ? isMajor(c) : c.suit === atlasK));
+  grid.innerHTML = list.map(({ c, i }) => `<button class="acell" data-i="${i}"><div class="mini-face">${faceInner(c, false)}</div><span class="aname">${esc(c.n)}</span></button>`).join('');
+}
+
+function openAtlas(){ atlasK = 'all'; renderAtlas(); showView('atlas'); }
+
+function openCard(i){
+  const c = CARDS[i]; if(!c) return;
+  const meta = isMajor(c) ? `大阿卡纳 · ${c.num} · ${c.e}` : `${SUIT_CN[c.suit] || ''} · ${c.num} · ${c.e}`;
+  const locked = PAID_BUILD && !isPro();
+  document.getElementById('cardDetail').innerHTML = `<div class="cdetail">
+    <div class="cface">${faceInner(c, false)}</div>
+    <div class="cside">
+      <h2>${esc(c.n)}</h2>
+      <p class="cmeta">${esc(meta)}</p>
+      <div class="kws">${c.kw.map(k => `<span>${esc(k)}</span>`).join('')}</div>
+      ${CARD_IMG[c.n] ? `<div class="blk"><b>画面</b><p>${esc(CARD_IMG[c.n])}</p></div>` : ''}
+      <div class="blk"><b>正位</b><p>${esc(c.up)}</p></div>
+      <div class="blk"><b>逆位</b><p>${esc(c.rev)}</p></div>
+      <div class="savebar"><button class="cta" id="btnSaveCard" data-slug="${cardSlug(c)}">${locked ? '保存原图（解锁版）' : '保存牌面原图'}</button></div>
+      <p class="note" style="margin-top:16px;font-size:12.5px">逆位不是“坏牌”，是同一股能量被压住了；同一张牌落在不同位置，会读成不同的意思。</p>
+    </div>
+  </div>`;
+  const bs = document.getElementById('btnSaveCard');
+  if(bs) bs.onclick = e => exportSlug(e.currentTarget.dataset.slug);
+  showView('card');
+}
+
+function exportSlug(slug){
+  if(PAID_BUILD && !isPro()){ openLic('导出牌面原图属于解锁版权益'); return; }
+  try{
+    if(window.AndroidSave && window.AndroidSave.save){
+      const r = String(window.AndroidSave.save(slug) || '');
+      toast(r.indexOf('ok') === 0 ? '已保存到相册 · 星隙塔罗' : ('保存失败：' + r));
+      return;
+    }
+    if(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.saveCard){
+      window.webkit.messageHandlers.saveCard.postMessage(slug); return;
+    }
+  }catch(e){}
+  const src = (window.IMG_B64 && IMG_B64[slug]) ? IMG_B64[slug] : ('assets/cards/' + slug + '.webp');
+  const a = document.createElement('a');
+  a.href = src; a.download = slug + '.webp';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('已开始下载 ' + slug + '.webp（若无反应，请长按图片另存）');
+}
+
+/* ---------- 绑定 ---------- */
+(function bindFeature(){
+  const on = (id, fn) => { const el = document.getElementById(id); if(el) el.onclick = fn; };
+  on('btnAtlas', openAtlas);
+  on('btnAtlasHome', () => showView('home'));
+  on('btnCardBack', () => showView('atlas'));
+  on('btnLicClose', closeLic);
+  on('btnLicOk', submitLic);
+  const mask = document.getElementById('licMask');
+  if(mask) mask.onclick = e => { if(e.target.id === 'licMask') closeLic(); };
+  const inp = document.getElementById('licInput');
+  if(inp) inp.addEventListener('keydown', e => { if(e.key === 'Enter') submitLic(); });
+  const af = document.getElementById('atlasFilter');
+  if(af) af.onclick = e => { const b = e.target.closest('.chip'); if(!b) return; atlasK = b.dataset.k; renderAtlas(); };
+  const ag = document.getElementById('atlasGrid');
+  if(ag) ag.onclick = e => { const b = e.target.closest('.acell'); if(!b) return; openCard(+b.dataset.i); };
+  addEventListener('keydown', e => { if(e.key === 'Escape') closeLic(); });
+})();
+refreshLicUI();
 
 initSky();
 initHome();
