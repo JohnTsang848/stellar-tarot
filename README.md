@@ -4,7 +4,7 @@
 
 **桌面版（macOS）与安卓版已发布**，安装包在 [Releases](https://github.com/JohnTsang848/stellar-tarot/releases/latest) 直接下载。
 
-<p align="center"><img src="screenshots/shot-web-wide.png" width="820" alt="星隙塔罗 网页版"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-web-wide.png" width="820" alt="星隙塔罗 网页版"></p>
 <p align="center"><sub>网页版 · 大屏（免费不限次）</sub></p>
 
 - 仓库：<https://github.com/JohnTsang848/stellar-tarot>
@@ -27,12 +27,12 @@
 
 打开即用，牌面是矢量线描，随机抽牌、逐层解读、占卜记录全套功能都在，不限次数、不需要授权码。浏览器地址栏可收藏，也能直接双击下载下来的 `index.html` 用。
 
-<p align="center"><img src="screenshots/shot-web-phone.png" width="320" alt="网页版 手机"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-web-phone.png" width="320" alt="网页版 手机"></p>
 <p align="center"><sub>网页版 · 手机上（顶栏三个入口单行排布）</sub></p>
 
 ## 桌面版（macOS）
 
-<p align="center"><img src="screenshots/shot-mac.png" width="760" alt="星隙塔罗 桌面版"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-mac.png" width="760" alt="星隙塔罗 桌面版"></p>
 <p align="center"><sub>桌面版 1.1.6 · 双击即开，完全离线</sub></p>
 
 - **形式**：单文件页面 + 原生外壳（WKWebView），双击即开，完全离线，不联网、不上传任何数据。
@@ -47,7 +47,7 @@
 
 ## 安卓版（Android）
 
-<p align="center"><img src="screenshots/shot-android-home.png" width="300" alt="安卓版首页"><br><sub>安装后首页：选主题、选牌阵，页脚左版权右版本号</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-android-home.png" width="300" alt="安卓版首页"><br><sub>安装后首页：选主题、选牌阵，页脚左版权右版本号</sub></p>
 
 - **形式**：`.apk` 安装包，与桌面版同一份页面、同一套牌面与解锁规则。
 - **额外能力**：解锁后除了在应用内查看原图，还能把 78 张牌面原图保存到相册（`Pictures/星隙塔罗`）。
@@ -58,16 +58,16 @@
 
 78 张牌全部由 AI 重绘为「深蓝底 + 金线蚀刻」的塔罗插画，替换掉网页版的线描稿。抽牌时三张牌并排铺开，牌名与位置标在下方；也可以进「塔罗牌组」把 78 张全部铺开浏览，按花色与品阶筛选，点任意一张看它的画面与牌义。
 
-<p align="center"><img src="screenshots/shot-android-reading.png" width="330" alt="抽牌结果：三张牌面并排"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-android-reading.png" width="330" alt="抽牌结果：三张牌面并排"></p>
 <p align="center"><sub>时间之流 · 过去 / 现在 / 未来，牌面为 AI 重绘版</sub></p>
 
-<p align="center"><img src="screenshots/shot-android-atlas.png" width="300" alt="塔罗牌组：78 张铺开"><br><sub>塔罗牌组：78 张全铺开，可按大阿卡纳 / 权杖 / 圣杯 / 宝剑 / 星币筛选</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-android-atlas.png" width="300" alt="塔罗牌组：78 张铺开"><br><sub>塔罗牌组：78 张全铺开，可按大阿卡纳 / 权杖 / 圣杯 / 宝剑 / 星币筛选</sub></p>
 
 ## 免费用完了会怎样
 
 每天 2 次用完后，再解读会弹出这个面板：牌面和单张牌义照常给，只有最后的「综合解读」和三件事建议锁住，顺带把免费版 / 解锁版权益和价格一并列清楚。额度在明天零点自动重置。
 
-<p align="center"><img src="screenshots/shot-android-lock.png" width="300" alt="今日免费次数已用完的解锁面板"><br><sub>解锁面板：¥9.99 一次买断，含无限次解读与 78 张原图</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-android-lock.png" width="300" alt="今日免费次数已用完的解锁面板"><br><sub>解锁面板：¥9.99 一次买断，含无限次解读与 78 张原图</sub></p>
 
 ## 下载与解锁
 
@@ -143,7 +143,7 @@ LICENSE
 
 **Stellar Tarot** — a single-file tarot reading web app that runs straight from the browser.
 
-<p align="center"><img src="screenshots/shot-mac.png" width="720" alt="Stellar Tarot desktop app"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JohnTsang848/stellar-tarot/main/screenshots/shot-mac.png" width="720" alt="Stellar Tarot desktop app"></p>
 
 - **78 Rider–Waite cards** (22 Major + 56 Minor), each with upright / reversed meanings, keywords, an inline SVG glyph and a concrete "what to do" line.
 - **9 spreads**: Daily (1), Three-Card Time Flow (3), Situation Insight (3), Cross (5), Two Options (6), Hexagram (7), Relationship (7), Horseshoe (7), Celtic Cross (10).
